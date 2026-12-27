@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f6f6f4;
+  --color-ink: #17201b;
+  --color-ink-muted: #556159;
+  --color-ink-faint: #7b857e;
+  --color-sage: #3f7a5e;
+  --color-sage-deep: #2f624a;
+  --color-sage-soft: #e4ebe6;
+  --color-surface: #eceee9;
+  --color-surface-deep: #e2e6df;
+  --color-rule: #d7dad3;
+  --color-rule-strong: #b8beb7;
+  --color-danger: #9a3f32;
+  --color-danger-deep: #7f3026;
+  --color-danger-soft: #f0e3df;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    background-color: var(--color-paper);
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: #d5e2d9;
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sage);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    border-radius: 2px;
+    background-color: var(--color-ink);
+    padding: 0.65rem 0.9rem;
+    color: var(--color-paper);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    padding: 0 0.95rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .btn-primary {
+    background-color: var(--color-sage);
+    color: #fbfcfa;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-sage-deep);
+  }
+
+  .btn-secondary {
+    border-color: var(--color-rule-strong);
+    background-color: transparent;
+    color: var(--color-ink);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--color-ink-muted);
+    background-color: var(--color-surface);
+  }
+
+  .btn-quiet {
+    background-color: transparent;
+    padding: 0 0.55rem;
+    color: var(--color-ink-muted);
+  }
+
+  .btn-quiet:hover:not(:disabled) {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .btn-danger {
+    background-color: var(--color-danger);
+    color: #fffaf8;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background-color: var(--color-danger-deep);
+  }
+
+  .btn-danger-quiet {
+    border-color: transparent;
+    background-color: transparent;
+    color: var(--color-danger);
+  }
+
+  .btn-danger-quiet:hover:not(:disabled) {
+    background-color: var(--color-danger-soft);
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background-color: transparent;
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .icon-btn:hover:not(:disabled) {
+    background-color: var(--color-surface-deep);
+    color: var(--color-ink);
+  }
+
+  .icon-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.3;
+  }
+
+  .icon-btn-bordered {
+    border-color: var(--color-rule);
+  }
+
+  .field-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--color-ink-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 2.4rem;
+    border: 1px solid var(--color-rule-strong);
+    border-radius: 2px;
+    background-color: var(--color-paper);
+    padding: 0.55rem 0.7rem;
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    line-height: 1.35;
+    transition: border-color 140ms ease;
+  }
+
+  .field::placeholder {
+    color: var(--color-ink-faint);
+    opacity: 1;
+  }
+
+  .field:hover {
+    border-color: var(--color-ink-muted);
+  }
+
+  .field:focus {
+    border-color: var(--color-sage);
+  }
+
+  .field-sm {
+    min-height: 2.05rem;
+    padding: 0.35rem 0.55rem;
+    font-size: 0.8125rem;
+  }
+
+  textarea.field {
+    min-height: 4.5rem;
+    resize: vertical;
+  }
+
+  .text-link {
+    color: var(--color-sage-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .text-link:hover {
+    color: var(--color-ink);
+  }
+
+  .quiet-field {
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background-color: transparent;
+    padding: 0.28rem 0.4rem;
+    color: var(--color-ink);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    transition:
+      border-color 140ms ease,
+      background-color 140ms ease;
+  }
+
+  .quiet-field::placeholder {
+    color: var(--color-ink-faint);
+    opacity: 1;
+  }
+
+  .quiet-field:hover {
+    border-color: var(--color-rule);
+    background-color: var(--color-paper);
+  }
+
+  .quiet-field:focus {
+    border-color: var(--color-sage);
+    background-color: var(--color-paper);
+  }
+
+  .settings-dialog {
+    width: min(40rem, calc(100vw - 2rem));
+    max-height: min(88vh, 48rem);
+    margin: auto;
+    overflow: hidden;
+    border: 1px solid var(--color-rule-strong);
+    border-radius: 2px;
+    background-color: var(--color-paper);
+    padding: 0;
+    color: var(--color-ink);
+    box-shadow: 0 24px 60px rgba(23, 32, 27, 0.16);
+  }
+
+  .settings-dialog::backdrop {
+    background-color: rgba(23, 32, 27, 0.38);
+  }
+}
