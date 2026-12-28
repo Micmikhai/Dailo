@@ -1,32 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const plex = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-plex",
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-bricolage",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Daily ledger",
-  description: "A calm daily task manager with optional AI subtask breakdowns.",
+  title: "Dailo",
+  description: "A calm daily task planner with optional AI subtask breakdowns.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f6f4",
+  themeColor: "#eef2f6",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${plex.variable} ${bricolage.variable}`}>
       <body className="font-sans antialiased">
         <a href="#main-content" className="skip-link">
           Skip to main content

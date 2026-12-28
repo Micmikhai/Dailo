@@ -6,8 +6,8 @@ interface EmptyStateProps {
 
 export function EmptyState({ onAddTask }: EmptyStateProps) {
   return (
-    <div className="border-b border-rule py-12">
-      <p className="text-[18px] font-medium tracking-[-0.01em] text-ink">
+    <div className="px-4 py-10 sm:px-6 sm:py-14">
+      <p className="font-display text-[21px] font-semibold tracking-[-0.02em] text-ink">
         Nothing planned for this day.
       </p>
       <p className="mt-2 max-w-[44ch] text-[14px] leading-relaxed text-ink-muted">

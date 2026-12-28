@@ -15,30 +15,33 @@ export function SideColumn({ selectedDate, today, summary }: SideColumnProps) {
   return (
     <aside
       aria-label="Day summary"
-      className="border border-rule bg-surface p-5 sm:p-6 lg:sticky lg:top-8"
+      className="rounded-2xl bg-cobalt p-5 text-[#f4f8fe] sm:p-6 lg:sticky lg:top-8"
     >
-      <p className="text-[13px] text-ink-muted">Day notes</p>
-      <p className="mt-1 text-[17px] font-medium tracking-[-0.01em] text-ink">
+      <span className="inline-block rounded-full bg-marigold px-2.5 py-1 text-[12px] leading-none font-semibold text-ink">
         {describeDay(selectedDate, today)}
+      </span>
+      <p className="mt-3 font-display text-[22px] leading-tight font-semibold tracking-[-0.02em] text-white">
+        {formatDateWithYear(selectedDate)}
       </p>
-      <p className="mt-0.5 text-[13px] text-ink-muted">{formatDateWithYear(selectedDate)}</p>
 
-      <dl className="mt-6 border-t border-rule pt-5">
+      <dl className="mt-6 border-t border-white/15 pt-5">
         <div>
-          <dt className="text-[12px] font-medium text-ink-muted">Progress</dt>
-          <dd className="mt-1.5">
+          <dt className="text-[12px] font-medium text-[#c6d7ee]">Progress</dt>
+          <dd className="mt-2">
             {summary.total === 0 ? (
-              <span className="text-[14px] text-ink-muted">No tasks yet</span>
+              <span className="text-[14px] text-[#dbe7f7]">No tasks yet</span>
             ) : (
               <>
                 <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-[15px] tabular-nums text-ink">
+                  <span className="text-[15px] tabular-nums text-white">
                     {summary.done} of {summary.total} done
                   </span>
-                  <span className="text-[12px] tabular-nums text-ink-muted">{percent}%</span>
+                  <span className="font-display text-[17px] font-semibold tabular-nums text-marigold-light">
+                    {percent}%
+                  </span>
                 </div>
                 <div
-                  className="mt-2.5 h-[3px] w-full bg-rule"
+                  className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/20"
                   role="progressbar"
                   aria-label="Tasks completed"
                   aria-valuemin={0}
@@ -46,7 +49,10 @@ export function SideColumn({ selectedDate, today, summary }: SideColumnProps) {
                   aria-valuenow={summary.done}
                   aria-valuetext={`${summary.done} of ${summary.total} tasks done`}
                 >
-                  <div className="h-full bg-sage" style={{ width: `${percent}%` }} />
+                  <div
+                    className="h-full rounded-full bg-marigold transition-[width] duration-300"
+                    style={{ width: `${percent}%` }}
+                  />
                 </div>
               </>
             )}
@@ -54,18 +60,18 @@ export function SideColumn({ selectedDate, today, summary }: SideColumnProps) {
         </div>
 
         <div className="mt-5">
-          <dt className="text-[12px] font-medium text-ink-muted">Estimated time</dt>
-          <dd className="mt-1 text-[15px] tabular-nums text-ink">
+          <dt className="text-[12px] font-medium text-[#c6d7ee]">Estimated time</dt>
+          <dd className="mt-1.5 font-display text-[30px] leading-none font-semibold tracking-[-0.02em] tabular-nums text-white">
             {formatMinutes(summary.estimatedMinutes)}
           </dd>
-          <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
+          <p className="mt-2 text-[12px] leading-relaxed text-[#c6d7ee]">
             From subtask estimates for this day.
           </p>
         </div>
 
-        <div className="mt-5 border-t border-rule pt-5">
-          <dt className="text-[12px] font-medium text-ink-muted">How tasks are sorted</dt>
-          <dd className="mt-1.5 text-[13px] leading-relaxed text-ink-muted">
+        <div className="mt-5 border-t border-white/15 pt-5">
+          <dt className="text-[12px] font-medium text-[#c6d7ee]">How tasks are sorted</dt>
+          <dd className="mt-1.5 text-[13px] leading-relaxed text-[#dbe7f7]">
             High priority first, then medium, then low. Within a priority, drag a task or use
             its arrows to set your own order.
           </dd>

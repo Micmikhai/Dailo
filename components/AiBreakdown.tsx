@@ -184,7 +184,10 @@ export function AiBreakdown({
     <section aria-labelledby={headingId} aria-busy={isLoading}>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-[54ch]">
-          <h3 id={headingId} className="text-[13px] font-medium text-ink">
+          <h3
+            id={headingId}
+            className="font-display text-[15px] font-semibold tracking-[-0.015em] text-ink"
+          >
             AI subtasks
           </h3>
           <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
@@ -196,7 +199,7 @@ export function AiBreakdown({
         {!isPreviewing && (
           <button
             type="button"
-            className="btn btn-secondary h-8 min-h-8 text-[13px]"
+            className="btn btn-secondary h-9 min-h-9 text-[13px]"
             onClick={handleRun}
             disabled={isLoading}
           >
@@ -216,7 +219,7 @@ export function AiBreakdown({
       {error && (
         <div
           role="alert"
-          className="mt-3 border-l-2 border-danger bg-danger-soft/60 px-3 py-2.5"
+          className="mt-3 rounded-lg border-l-[3px] border-danger bg-danger-soft/70 px-3.5 py-2.5"
         >
           <p className="text-[13px] leading-relaxed text-ink">{error.message}</p>
           {showSettingsLink && (
@@ -228,9 +231,11 @@ export function AiBreakdown({
       )}
 
       {isPreviewing && (
-        <div className="mt-4 border-t border-rule pt-4">
+        <div className="mt-4 rounded-xl border border-dashed border-marigold-deep/40 bg-marigold-soft/70 p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h4 className="text-[13px] font-medium text-ink">Suggested subtasks</h4>
+            <h4 className="font-display text-[14px] font-semibold tracking-[-0.01em] text-ink">
+              Suggested subtasks
+            </h4>
             {resultMeta && (
               <p className="text-[11px] text-ink-muted">
                 Suggested by {resultMeta.model}
@@ -242,11 +247,14 @@ export function AiBreakdown({
             Edit or remove anything that does not fit. Nothing is added until you accept.
           </p>
 
-          <ul aria-label="Suggested subtasks" className="mt-3 border-t border-rule">
+          <ul
+            aria-label="Suggested subtasks"
+            className="mt-3 border-t border-dashed border-marigold-deep/30"
+          >
             {preview.map((item, index) => (
               <li
                 key={item.id}
-                className="flex flex-wrap items-center gap-2 border-b border-rule py-2.5 last:border-b-0"
+                className="flex flex-wrap items-center gap-2 border-b border-dashed border-marigold-deep/30 py-2.5 last:border-b-0"
               >
                 <input
                   type="text"
@@ -298,7 +306,7 @@ export function AiBreakdown({
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <button
               type="button"
-              className="btn btn-primary h-8 min-h-8 text-[13px]"
+              className="btn btn-primary h-9 min-h-9 text-[13px]"
               onClick={handleAccept}
               disabled={preview.length === 0}
             >
@@ -306,7 +314,7 @@ export function AiBreakdown({
             </button>
             <button
               type="button"
-              className="btn btn-quiet h-8 min-h-8 text-[13px]"
+              className="btn btn-quiet h-9 min-h-9 text-[13px]"
               onClick={handleCancelPreview}
             >
               Cancel

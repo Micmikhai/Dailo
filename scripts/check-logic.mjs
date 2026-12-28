@@ -4,6 +4,10 @@ import { isFallbackEligible } from "../lib/ai/fallback.ts";
 import { getOpenRouterCandidates, OPENROUTER_FREE_MODELS } from "../lib/ai/providers.ts";
 import { AiParseError, parseSubtaskSuggestions } from "../lib/ai/parse.ts";
 import {
+  extractEmptyContentFallback,
+  extractMessageContent,
+} from "../lib/ai/response.ts";
+import {
   addDays,
   describeDay,
   formatDateWithYear,
@@ -146,13 +150,42 @@ assert.equal(nextOrderForDay(twoDays, "2026-12-29"), 0);
 assert.equal(nextOrderForDay(twoDays, "2026-12-28", "dest-b"), 5);
 
 // OpenRouter fallback is limited to errors another free model could plausibly fix.
-for (const code of ["rate_limit", "model_unavailable", "server", "network"]) {
+for (const code of ["rate_limit", "model_unavailable", "server", "network", "empty"]) {
   assert.equal(isFallbackEligible({ code }, "openrouter"), true, `${code} should fall back`);
   assert.equal(isFallbackEligible({ code }, "openai"), false, `${code} must not fall back on OpenAI`);
 }
-for (const code of ["auth", "timeout", "missing_key", "parse", "empty", "aborted", "unknown"]) {
+for (const code of ["auth", "timeout", "missing_key", "parse", "aborted", "unknown"]) {
   assert.equal(isFallbackEligible({ code }, "openrouter"), false, `${code} must not fall back`);
 }
+
+// Response text extraction: visible content first, reasoning fields only for empty content.
+function completion(message) {
+  return { choices: [{ message }] };
+}
+
+assert.equal(extractMessageContent(completion({ content: "hello" })), "hello");
+assert.equal(extractMessageContent(completion({ content: [{ text: "a" }, { text: "b" }] })), "ab");
+assert.equal(extractMessageContent(completion({ content: null })), null);
+assert.equal(extractMessageContent({ choices: [] }), null);
+
+const jsonReply = '{"subtasks":[{"title":"Draft outline","estimateMinutes":15}]}';
+assert.equal(extractEmptyContentFallback(completion({ content: "", reasoning: jsonReply })), jsonReply);
+assert.equal(
+  extractEmptyContentFallback(completion({ content: null, reasoning_content: `Thinking... ${jsonReply}` })),
+  `Thinking... ${jsonReply}`,
+);
+assert.equal(
+  extractEmptyContentFallback(
+    completion({ content: "", reasoning_details: [{ type: "reasoning.text", text: jsonReply }] }),
+  ),
+  jsonReply,
+);
+assert.equal(extractEmptyContentFallback(completion({ content: "normal", reasoning: jsonReply })), null);
+assert.equal(extractEmptyContentFallback(completion({ content: "", reasoning: "   " })), null);
+assert.equal(extractEmptyContentFallback(completion({ content: null })), null);
+assert.deepEqual(parseSubtaskSuggestions(extractEmptyContentFallback(completion({ content: "", reasoning: jsonReply }))), [
+  { title: "Draft outline", estimateMinutes: 15 },
+]);
 
 // Summary totals.
 const summary = summarizeTasks([

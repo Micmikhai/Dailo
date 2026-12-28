@@ -141,19 +141,27 @@ export function DayPlanner() {
         <main
           id="main-content"
           aria-busy="true"
-          className="mx-auto w-full max-w-[1120px] px-5 pt-10 pb-20 sm:px-8 sm:pt-14"
+          className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-20 sm:px-8 sm:pt-10"
         >
           <p role="status" className="text-[13px] text-ink-muted">
             Opening your ledger...
           </p>
-          <div aria-hidden="true" className="mt-6 max-w-[36rem]">
-            <div className="h-7 w-56 bg-surface" />
-            <div className="mt-5 h-14 w-full bg-surface sm:h-16" />
-            <div className="mt-10 border-t border-rule pt-5">
-              <div className="h-4 w-24 bg-surface" />
-              <div className="mt-5 h-3 w-full bg-surface" />
-              <div className="mt-5 h-3 w-10/12 bg-surface" />
-              <div className="mt-5 h-3 w-8/12 bg-surface" />
+          <div
+            aria-hidden="true"
+            className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:gap-10 xl:gap-14"
+          >
+            <div className="min-w-0">
+              <div className="h-3 w-20 rounded-full bg-cobalt-soft" />
+              <div className="mt-3 h-24 w-40 rounded-2xl bg-cobalt-soft" />
+              <div className="sheet mt-7 px-4 py-5 sm:px-6">
+                <div className="h-3.5 w-24 rounded-full bg-cobalt-soft" />
+                <div className="mt-7 h-4 w-11/12 rounded-full bg-cobalt-soft/70" />
+                <div className="mt-5 h-4 w-8/12 rounded-full bg-cobalt-soft/70" />
+                <div className="mt-5 h-4 w-9/12 rounded-full bg-cobalt-soft/70" />
+              </div>
+            </div>
+            <div className="hidden min-w-0 lg:block">
+              <div className="h-72 rounded-2xl bg-cobalt-soft" />
             </div>
           </div>
         </main>
@@ -172,18 +180,18 @@ export function DayPlanner() {
 
       <main
         id="main-content"
-        className="mx-auto w-full max-w-[1120px] px-5 pt-9 pb-24 sm:px-8 sm:pt-12"
+        className="mx-auto w-full max-w-[1120px] px-5 pt-6 pb-24 sm:px-8 sm:pt-8"
       >
         {storageError && (
           <div
             role="alert"
-            className="mb-8 border-l-2 border-danger bg-danger-soft/70 px-4 py-3 text-[13px] leading-relaxed text-ink"
+            className="mb-8 rounded-lg border-l-[3px] border-danger bg-danger-soft/80 px-4 py-3 text-[13px] leading-relaxed text-ink"
           >
             {storageError}
           </div>
         )}
 
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:gap-12 xl:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:gap-10 xl:gap-14">
           <section aria-labelledby="day-heading" className="min-w-0">
             <DayHeading
               selectedDate={selectedDate}
@@ -194,13 +202,13 @@ export function DayPlanner() {
               onToday={handleToday}
             />
 
-            <div className="pt-7">
-              <div className="flex items-center justify-between gap-4">
-                <p className="text-[13px] text-ink-muted">{taskCountLabel}</p>
+            <div className="sheet mt-6 sm:mt-7">
+              <div className="flex items-center justify-between gap-4 px-4 pt-4 pb-3 sm:px-6 sm:pt-5">
+                <p className="text-[13px] font-medium text-ink-muted">{taskCountLabel}</p>
                 {!composerOpen && visibleTasks.length > 0 && (
                   <button
                     type="button"
-                    className="btn btn-primary"
+                    className="btn btn-primary h-9 min-h-9 px-3.5"
                     onClick={() => setComposerOpen(true)}
                   >
                     <PlusIcon className="h-4 w-4" />
@@ -209,7 +217,7 @@ export function DayPlanner() {
                 )}
               </div>
 
-              <div className="mt-4 border-t border-rule">
+              <div className="border-t border-dotted border-rule-strong">
                 {composerOpen && (
                   <TaskComposer
                     key={selectedDate}
@@ -257,7 +265,7 @@ export function DayPlanner() {
         {notice && (
           <div
             key={notice.id}
-            className="border border-rule-strong bg-paper px-4 py-2.5 text-center text-[13px] text-ink shadow-[0_8px_24px_rgba(23,32,27,0.10)]"
+            className="rounded-xl bg-ink px-4 py-2.5 text-center text-[13px] font-medium text-paper shadow-[0_12px_32px_rgba(19,37,58,0.28)]"
           >
             {notice.message}
           </div>

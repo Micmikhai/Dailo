@@ -1,23 +1,28 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #f6f6f4;
-  --color-ink: #17201b;
-  --color-ink-muted: #556159;
-  --color-ink-faint: #7b857e;
-  --color-sage: #3f7a5e;
-  --color-sage-deep: #2f624a;
-  --color-sage-soft: #e4ebe6;
-  --color-surface: #eceee9;
-  --color-surface-deep: #e2e6df;
-  --color-rule: #d7dad3;
-  --color-rule-strong: #b8beb7;
-  --color-danger: #9a3f32;
-  --color-danger-deep: #7f3026;
-  --color-danger-soft: #f0e3df;
+  --color-paper: #eef2f6;
+  --color-sheet: #fafcfe;
+  --color-ink: #13253a;
+  --color-ink-muted: #4c6076;
+  --color-ink-faint: #556a80;
+  --color-cobalt: #1f4fa5;
+  --color-cobalt-deep: #173b80;
+  --color-cobalt-soft: #dbe7f6;
+  --color-marigold: #f2b441;
+  --color-marigold-deep: #a4650a;
+  --color-marigold-light: #ffdb94;
+  --color-marigold-soft: #fdf4e3;
+  --color-surface: #e8f0f8;
+  --color-surface-deep: #d9e5f1;
+  --color-rule: #cfdae6;
+  --color-rule-strong: #a9bdd2;
+  --color-danger: #b23a2b;
+  --color-danger-deep: #8e2a1e;
+  --color-danger-soft: #f7e4e0;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-bricolage), "Trebuchet MS", ui-sans-serif, sans-serif;
 }
 
 @layer base {
@@ -39,12 +44,12 @@
   }
 
   ::selection {
-    background-color: #d5e2d9;
+    background-color: #fbe2ad;
     color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-sage);
+    outline: 2px solid var(--color-cobalt);
     outline-offset: 2px;
   }
 
@@ -67,7 +72,7 @@
     left: 0.75rem;
     z-index: 100;
     transform: translateY(-200%);
-    border-radius: 2px;
+    border-radius: 6px;
     background-color: var(--color-ink);
     padding: 0.65rem 0.9rem;
     color: var(--color-paper);
@@ -79,16 +84,22 @@
     transform: translateY(0);
   }
 
+  .sheet {
+    border: 1px solid var(--color-rule);
+    border-radius: 16px;
+    background-color: var(--color-sheet);
+  }
+
   .btn {
     display: inline-flex;
-    min-height: 2.25rem;
+    min-height: 2.5rem;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
     white-space: nowrap;
     border: 1px solid transparent;
-    border-radius: 2px;
-    padding: 0 0.95rem;
+    border-radius: 8px;
+    padding: 0 1rem;
     font-size: 0.875rem;
     font-weight: 500;
     line-height: 1;
@@ -105,28 +116,29 @@
   }
 
   .btn-primary {
-    background-color: var(--color-sage);
-    color: #fbfcfa;
+    background-color: var(--color-cobalt);
+    color: #f7fbff;
   }
 
   .btn-primary:hover:not(:disabled) {
-    background-color: var(--color-sage-deep);
+    background-color: var(--color-cobalt-deep);
   }
 
   .btn-secondary {
     border-color: var(--color-rule-strong);
-    background-color: transparent;
+    background-color: var(--color-sheet);
     color: var(--color-ink);
   }
 
   .btn-secondary:hover:not(:disabled) {
-    border-color: var(--color-ink-muted);
-    background-color: var(--color-surface);
+    border-color: var(--color-cobalt);
+    background-color: var(--color-cobalt-soft);
+    color: var(--color-cobalt-deep);
   }
 
   .btn-quiet {
     background-color: transparent;
-    padding: 0 0.55rem;
+    padding: 0 0.6rem;
     color: var(--color-ink-muted);
   }
 
@@ -156,13 +168,13 @@
 
   .icon-btn {
     display: inline-flex;
-    width: 2rem;
-    height: 2rem;
+    width: 2.25rem;
+    height: 2.25rem;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
     border: 1px solid transparent;
-    border-radius: 2px;
+    border-radius: 8px;
     background-color: transparent;
     color: var(--color-ink-muted);
     cursor: pointer;
@@ -183,30 +195,38 @@
   }
 
   .icon-btn-bordered {
-    border-color: var(--color-rule);
+    border-color: var(--color-rule-strong);
+    background-color: var(--color-sheet);
+  }
+
+  .icon-btn-bordered:hover:not(:disabled) {
+    border-color: var(--color-cobalt);
+    background-color: var(--color-cobalt-soft);
+    color: var(--color-cobalt-deep);
   }
 
   .field-label {
     display: block;
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.4rem;
     color: var(--color-ink-muted);
     font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.01em;
   }
 
   .field {
     display: block;
     width: 100%;
-    min-height: 2.4rem;
+    min-height: 2.5rem;
     border: 1px solid var(--color-rule-strong);
-    border-radius: 2px;
-    background-color: var(--color-paper);
-    padding: 0.55rem 0.7rem;
+    border-radius: 8px;
+    background-color: var(--color-sheet);
+    padding: 0.5rem 0.7rem;
     color: var(--color-ink);
     font-size: 0.875rem;
-    line-height: 1.35;
-    transition: border-color 140ms ease;
+    line-height: 1.4;
+    transition:
+      border-color 140ms ease,
+      background-color 140ms ease;
   }
 
   .field::placeholder {
@@ -219,12 +239,12 @@
   }
 
   .field:focus {
-    border-color: var(--color-sage);
+    border-color: var(--color-cobalt);
   }
 
   .field-sm {
-    min-height: 2.05rem;
-    padding: 0.35rem 0.55rem;
+    min-height: 2.25rem;
+    padding: 0.3rem 0.6rem;
     font-size: 0.8125rem;
   }
 
@@ -234,7 +254,7 @@
   }
 
   .text-link {
-    color: var(--color-sage-deep);
+    color: var(--color-cobalt-deep);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
@@ -247,7 +267,7 @@
 
   .quiet-field {
     border: 1px solid transparent;
-    border-radius: 2px;
+    border-radius: 6px;
     background-color: transparent;
     padding: 0.28rem 0.4rem;
     color: var(--color-ink);
@@ -265,28 +285,28 @@
 
   .quiet-field:hover {
     border-color: var(--color-rule);
-    background-color: var(--color-paper);
+    background-color: var(--color-sheet);
   }
 
   .quiet-field:focus {
-    border-color: var(--color-sage);
-    background-color: var(--color-paper);
+    border-color: var(--color-cobalt);
+    background-color: var(--color-sheet);
   }
 
   .settings-dialog {
-    width: min(40rem, calc(100vw - 2rem));
-    max-height: min(88vh, 48rem);
+    width: min(42rem, calc(100vw - 2rem));
+    max-height: min(88vh, 50rem);
     margin: auto;
     overflow: hidden;
     border: 1px solid var(--color-rule-strong);
-    border-radius: 2px;
-    background-color: var(--color-paper);
+    border-radius: 18px;
+    background-color: var(--color-sheet);
     padding: 0;
     color: var(--color-ink);
-    box-shadow: 0 24px 60px rgba(23, 32, 27, 0.16);
+    box-shadow: 0 24px 64px rgba(19, 37, 58, 0.24);
   }
 
   .settings-dialog::backdrop {
-    background-color: rgba(23, 32, 27, 0.38);
+    background-color: rgba(19, 37, 58, 0.45);
   }
 }

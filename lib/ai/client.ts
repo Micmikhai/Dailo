@@ -1,6 +1,7 @@
 import { isFallbackEligible } from "./fallback";
 import { AiParseError, parseSubtaskSuggestions } from "./parse";
 import { buildBreakdownUserPrompt, SUBTASK_SYSTEM_PROMPT } from "./prompts";
+import { extractEmptyContentFallback, extractMessageContent } from "./response";
 import {
   AI_PROVIDER_LABEL,
   DEFAULT_OPENAI_MODEL,
@@ -47,10 +48,6 @@ export class AiError extends Error {
   }
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
 function errorForStatus(provider: AiProviderId, status: number): AiError {
   const name = AI_PROVIDER_LABEL[provider];
 
@@ -80,31 +77,6 @@ function errorForStatus(provider: AiProviderId, status: number): AiError {
     `${name} could not complete the request. Try again, or choose another model in Settings.`,
     status,
   );
-}
-
-function extractMessageContent(payload: unknown): string | null {
-  if (!isRecord(payload)) return null;
-
-  const choices = payload.choices;
-  if (!Array.isArray(choices) || choices.length === 0) return null;
-
-  const firstChoice = choices[0];
-  if (!isRecord(firstChoice) || !isRecord(firstChoice.message)) return null;
-
-  const content = firstChoice.message.content;
-
-  if (typeof content === "string") {
-    return content;
-  }
-
-  if (Array.isArray(content)) {
-    const text = content
-      .map((part) => (isRecord(part) && typeof part.text === "string" ? part.text : ""))
-      .join("");
-    return text || null;
-  }
-
-  return null;
 }
 
 interface CompletionRequest {
@@ -137,7 +109,29 @@ async function requestSubtasks({
   if (provider === "openrouter") {
     headers["HTTP-Referer"] =
       typeof window !== "undefined" ? window.location.origin : "https://daily-ledger.local";
-    headers["X-Title"] = "Daily Ledger";
+    headers["X-Title"] = "Dailo";
+  }
+
+  const body: Record<string, unknown> = {
+    model,
+    messages: [
+      { role: "system", content: SUBTASK_SYSTEM_PROMPT },
+      { role: "user", content: buildBreakdownUserPrompt(input) },
+    ],
+    temperature: 0.2,
+    stream: false,
+  };
+
+  if (provider === "openrouter") {
+    // Every free preset can reason; reasoning tokens share max_tokens with the visible
+    // answer. Give the answer a larger budget and ask OpenRouter to keep reasoning low
+    // and out of the returned message. Both fields are documented on /chat/completions.
+    body.max_tokens = 2000;
+    body.reasoning = { effort: "low", exclude: true };
+  } else {
+    // OpenAI reasoning models reject max_tokens; max_completion_tokens works for
+    // gpt-4o-mini and reasoning models alike. No OpenRouter-only fields are sent.
+    body.max_completion_tokens = 2000;
   }
 
   let response: Response;
@@ -147,16 +141,7 @@ async function requestSubtasks({
       method: "POST",
       headers,
       signal,
-      body: JSON.stringify({
-        model,
-        messages: [
-          { role: "system", content: SUBTASK_SYSTEM_PROMPT },
-          { role: "user", content: buildBreakdownUserPrompt(input) },
-        ],
-        temperature: 0.2,
-        max_tokens: 900,
-        stream: false,
-      }),
+      body: JSON.stringify(body),
     });
   } catch {
     const abortError = getAbortError();
@@ -185,24 +170,35 @@ async function requestSubtasks({
   }
 
   const content = extractMessageContent(payload);
-  if (!content || !content.trim()) {
-    throw new AiError(
-      "empty",
-      `${providerName} returned an empty response, so no subtasks were added. Try again, or add subtasks manually.`,
-    );
+
+  if (content && content.trim()) {
+    try {
+      return parseSubtaskSuggestions(content);
+    } catch (error) {
+      if (error instanceof AiParseError) {
+        throw new AiError(
+          "parse",
+          `${providerName} returned a response that could not be read as subtasks. Try again, or add subtasks manually.`,
+        );
+      }
+      throw error;
+    }
   }
 
-  try {
-    return parseSubtaskSuggestions(content);
-  } catch (error) {
-    if (error instanceof AiParseError) {
-      throw new AiError(
-        "parse",
-        `${providerName} returned a response that could not be read as subtasks. Try again, or add subtasks manually.`,
-      );
+  // Some reasoning models return empty content but still include the JSON in reasoning.
+  const rescueText = extractEmptyContentFallback(payload);
+  if (rescueText) {
+    try {
+      return parseSubtaskSuggestions(rescueText);
+    } catch (error) {
+      if (!(error instanceof AiParseError)) throw error;
     }
-    throw error;
   }
+
+  throw new AiError(
+    "empty",
+    `${providerName} returned an empty response, so no subtasks were added. Try again, or add subtasks manually.`,
+  );
 }
 
 /** Final wording when the selected model and one or more free fallbacks were all tried. */
@@ -215,6 +211,8 @@ const FALLBACK_ERROR_MESSAGES: Partial<Record<AiErrorCode, string>> = {
     "OpenRouter had a temporary problem on the selected model and the free fallback models. Try again in a moment.",
   network:
     "The AI request could not reach OpenRouter on the selected model or the free fallback models. Check your connection and try again.",
+  empty:
+    "OpenRouter returned an empty response from the selected model and every free fallback model, so no subtasks were added. Try again, or add subtasks manually.",
 };
 
 /** Combines the request timeout with a caller signal, using AbortSignal.any when present. */

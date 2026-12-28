@@ -171,12 +171,12 @@ export function TaskEditor({
         )}
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <button type="submit" className="btn btn-primary h-8 min-h-8 text-[13px]">
+          <button type="submit" className="btn btn-primary h-9 min-h-9 text-[13px]">
             Save changes
           </button>
           <button
             type="button"
-            className="btn btn-quiet h-8 min-h-8 text-[13px]"
+            className="btn btn-quiet h-9 min-h-9 text-[13px]"
             onClick={onClose}
           >
             Cancel
@@ -192,7 +192,7 @@ export function TaskEditor({
         </p>
       </form>
 
-      <div className="mt-6 border-t border-rule pt-5">
+      <div className="mt-6 border-t border-dotted border-rule-strong pt-5">
         <SubtaskSection
           task={task}
           onAddSubtask={(draft) => actions.addSubtasks(task.id, [draft])}
@@ -204,7 +204,7 @@ export function TaskEditor({
         />
       </div>
 
-      <div className="mt-6 border-t border-rule pt-5">
+      <div className="mt-6 border-t border-dotted border-rule-strong pt-5">
         <AiBreakdown
           taskId={task.id}
           title={title}
@@ -219,11 +219,11 @@ export function TaskEditor({
         />
       </div>
 
-      <div className="mt-6 border-t border-rule pt-5">
+      <div className="mt-6 border-t border-dotted border-rule-strong pt-5">
         {!confirmingDelete ? (
           <button
             type="button"
-            className="btn btn-danger-quiet h-8 min-h-8 px-2 text-[13px]"
+            className="btn btn-danger-quiet h-9 min-h-9 px-2 text-[13px]"
             onClick={() => setConfirmingDelete(true)}
           >
             Delete task
@@ -242,7 +242,7 @@ export function TaskEditor({
                 <button
                   type="button"
                   autoFocus
-                  className="btn btn-secondary h-8 min-h-8 text-[13px]"
+                  className="btn btn-secondary h-9 min-h-9 text-[13px]"
                   onClick={() => {
                     setConfirmingDelete(false);
                     setDeleteError(null);
@@ -252,7 +252,7 @@ export function TaskEditor({
                 </button>
                 <button
                   type="button"
-                  className="btn btn-danger h-8 min-h-8 text-[13px]"
+                  className="btn btn-danger h-9 min-h-9 text-[13px]"
                   onClick={handleDelete}
                 >
                   Delete task

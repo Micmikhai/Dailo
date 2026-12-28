@@ -50,10 +50,12 @@ export function TaskComposer({ selectedDate, onAdd, onCancel }: TaskComposerProp
       onSubmit={handleSubmit}
       noValidate
       aria-label="Add task"
-      className="border-b border-rule bg-surface px-4 py-5 sm:px-5 sm:py-6"
+      className="border-b border-dotted border-rule-strong bg-surface px-4 py-5 sm:px-6 sm:py-6"
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="text-[15px] font-medium tracking-[-0.01em] text-ink">Add task</h2>
+        <h2 className="font-display text-[17px] font-semibold tracking-[-0.02em] text-ink">
+          Add task
+        </h2>
         <button type="button" className="text-link text-[13px]" onClick={onCancel}>
           Cancel
         </button>

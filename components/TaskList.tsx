@@ -93,7 +93,10 @@ export function TaskList({
   }
 
   return (
-    <ul aria-label="Tasks for the selected day">
+    <ul
+      aria-label="Tasks for the selected day"
+      className="divide-y divide-dotted divide-rule-strong"
+    >
       {visibleTasks.map((task, index) => (
         <TaskItem
           key={task.id}

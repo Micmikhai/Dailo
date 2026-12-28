@@ -33,9 +33,9 @@ interface TaskItemProps {
 }
 
 const PRIORITY_DOT_CLASS: Record<Priority, string> = {
-  high: "bg-sage",
-  medium: "bg-sage/50",
-  low: "border border-ink-faint bg-transparent",
+  high: "bg-marigold-deep",
+  medium: "bg-cobalt/70",
+  low: "border-[1.5px] border-ink-faint bg-transparent",
 };
 
 export function TaskItem({
@@ -85,20 +85,18 @@ export function TaskItem({
 
   return (
     <li
-      className={`border-b border-rule ${
-        isDragging ? "opacity-45" : ""
-      } ${isDropTarget ? "bg-sage-soft/70" : ""}`}
+      className={isDragging ? "opacity-45" : isDropTarget ? "bg-cobalt-soft/70" : undefined}
       onDragOver={onDragOver}
       onDrop={onDrop}
     >
-      <div className="flex items-start gap-2.5 py-4 transition-colors hover:bg-surface/50 sm:gap-3 sm:py-[1.05rem]">
+      <div className="flex items-start gap-2.5 px-4 py-4 transition-colors hover:bg-surface/50 sm:gap-3 sm:px-6 sm:py-[1.1rem]">
         <span
           aria-hidden="true"
           draggable={!isEditing}
           onDragStart={onDragStart}
           onDragEnd={onDragEnd}
           title="Drag to reorder within the same priority"
-          className={`mt-[3px] hidden shrink-0 select-none text-ink-faint sm:inline-flex ${
+          className={`mt-[4px] hidden shrink-0 select-none text-ink-faint sm:inline-flex ${
             isEditing ? "opacity-30" : "cursor-grab active:cursor-grabbing"
           }`}
         >
@@ -115,10 +113,10 @@ export function TaskItem({
               : `Mark "${task.title}" as done`
           }
           onClick={() => actions.toggleTaskDone(task.id)}
-          className={`mt-[1px] flex h-[18px] w-[18px] shrink-0 cursor-pointer items-center justify-center rounded-[2px] border transition-colors ${
+          className={`mt-[1px] flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border-[1.5px] transition-colors ${
             task.done
-              ? "border-sage bg-sage text-paper"
-              : "border-rule-strong bg-paper text-transparent hover:border-sage"
+              ? "border-cobalt bg-cobalt text-white"
+              : "border-rule-strong bg-sheet text-transparent hover:border-cobalt"
           }`}
         >
           <CheckIcon className="h-3 w-3" />
@@ -131,19 +129,19 @@ export function TaskItem({
               onClick={handleToggleEditing}
               aria-expanded={isEditing}
               aria-controls={isEditing ? editorId : undefined}
-              className={`max-w-full cursor-pointer text-left text-[15px] leading-snug font-medium tracking-[-0.005em] transition-colors hover:text-sage-deep ${
+              className={`max-w-full cursor-pointer text-left text-[15px] leading-snug font-medium tracking-[-0.005em] transition-colors hover:text-cobalt-deep ${
                 task.done
-                  ? "text-ink-muted line-through decoration-ink-faint/70"
+                  ? "text-ink-muted line-through decoration-ink-faint/60"
                   : "text-ink"
               }`}
             >
               {task.title}
             </button>
 
-            <div className="flex shrink-0 items-center gap-0.5">
+            <div className="ml-auto flex shrink-0 items-center gap-0.5">
               <button
                 type="button"
-                className="icon-btn h-7 w-7"
+                className="icon-btn h-8 w-8"
                 aria-label={`Move "${task.title}" up`}
                 title={canMoveUp ? "Move up" : "Only tasks with the same priority can be reordered"}
                 disabled={!canMoveUp}
@@ -153,7 +151,7 @@ export function TaskItem({
               </button>
               <button
                 type="button"
-                className="icon-btn h-7 w-7"
+                className="icon-btn h-8 w-8"
                 aria-label={`Move "${task.title}" down`}
                 title={
                   canMoveDown ? "Move down" : "Only tasks with the same priority can be reordered"
@@ -165,7 +163,7 @@ export function TaskItem({
               </button>
               <button
                 type="button"
-                className="btn btn-quiet h-7 min-h-7 px-2 text-[12px]"
+                className="btn btn-quiet h-8 min-h-8 px-2 text-[12px]"
                 onClick={handleToggleEditing}
                 aria-expanded={isEditing}
                 aria-controls={isEditing ? editorId : undefined}
@@ -175,39 +173,31 @@ export function TaskItem({
             </div>
           </div>
 
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-ink-muted">
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-ink-muted">
             <span className="inline-flex items-center gap-1.5">
               <span
                 aria-hidden="true"
-                className={`inline-block h-[6px] w-[6px] rounded-full ${PRIORITY_DOT_CLASS[task.priority]}`}
+                className={`inline-block h-2 w-2 rounded-full ${PRIORITY_DOT_CLASS[task.priority]}`}
               />
               <span className="sr-only">Priority: </span>
               {PRIORITY_LABEL[task.priority]}
             </span>
 
             {estimateMinutes > 0 && (
-              <>
-                <span aria-hidden="true" className="text-rule-strong">
-                  /
-                </span>
-                <span className="tabular-nums">{formatMinutes(estimateMinutes)}</span>
-              </>
+              <span className="font-medium tabular-nums text-cobalt">
+                {formatMinutes(estimateMinutes)}
+              </span>
             )}
 
             {subtaskCount > 0 && (
-              <>
-                <span aria-hidden="true" className="text-rule-strong">
-                  /
-                </span>
-                <span className="tabular-nums">
-                  {doneSubtaskCount} of {subtaskCount} subtasks done
-                </span>
-              </>
+              <span className="tabular-nums">
+                {doneSubtaskCount} of {subtaskCount} subtasks done
+              </span>
             )}
           </div>
 
           {task.notes.trim() && !isEditing && (
-            <p className="mt-1.5 line-clamp-2 max-w-[64ch] text-[13px] leading-relaxed text-ink-muted">
+            <p className="mt-2 line-clamp-2 max-w-[64ch] text-[13px] leading-relaxed text-ink-muted">
               {task.notes.trim()}
             </p>
           )}
@@ -217,7 +207,7 @@ export function TaskItem({
       {isEditing && (
         <div
           id={editorId}
-          className="border-t border-rule bg-surface px-4 pt-5 pb-5 sm:pr-5 sm:pl-14"
+          className="border-t border-dotted border-rule-strong bg-surface px-4 pt-5 pr-4 pb-5 pl-[2.875rem] sm:pr-6 sm:pl-[5.25rem]"
         >
           <TaskEditor
             task={task}

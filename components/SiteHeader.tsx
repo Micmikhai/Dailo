@@ -6,17 +6,17 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ onOpenSettings }: SiteHeaderProps) {
   return (
-    <header className="border-b border-rule">
+    <header>
       <div className="mx-auto flex h-16 w-full max-w-[1120px] items-center justify-between px-5 sm:px-8">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <span
             aria-hidden="true"
-            className="flex h-5 w-5 items-center justify-center border border-ink/30"
+            className="flex h-7 w-7 items-end justify-center overflow-hidden rounded-[8px] bg-cobalt pb-[5px]"
           >
-            <span className="h-[7px] w-[7px] bg-sage" />
+            <span className="h-3 w-3 rounded-full bg-marigold" />
           </span>
-          <span className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
-            Daily ledger
+          <span className="font-display text-[17px] font-semibold tracking-[-0.02em] text-ink">
+            Dailo
           </span>
         </div>
 

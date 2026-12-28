@@ -78,7 +78,7 @@ export function SubtaskRow({ subtask, index, onToggle, onUpdate, onRemove }: Sub
   }
 
   return (
-    <li className="flex items-start gap-2 border-b border-rule py-2 last:border-b-0">
+    <li className="flex items-start gap-2 py-2.5">
       <button
         type="button"
         role="checkbox"
@@ -89,10 +89,10 @@ export function SubtaskRow({ subtask, index, onToggle, onUpdate, onRemove }: Sub
             : `Mark subtask "${subtask.title}" as done`
         }
         onClick={onToggle}
-        className={`mt-[5px] flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border transition-colors ${
+        className={`mt-[3px] flex h-[18px] w-[18px] shrink-0 cursor-pointer items-center justify-center rounded-[5px] border-[1.5px] transition-colors ${
           subtask.done
-            ? "border-sage bg-sage text-paper"
-            : "border-rule-strong bg-paper text-transparent hover:border-sage"
+            ? "border-cobalt bg-cobalt text-white"
+            : "border-rule-strong bg-sheet text-transparent hover:border-cobalt"
         }`}
       >
         <CheckIcon className="h-2.5 w-2.5" />
@@ -108,7 +108,7 @@ export function SubtaskRow({ subtask, index, onToggle, onUpdate, onRemove }: Sub
           maxLength={160}
           aria-label={`Subtask ${index + 1} title`}
           className={`quiet-field min-w-0 flex-1 basis-40 ${
-            subtask.done ? "text-ink-muted line-through decoration-ink-faint/70" : "text-ink"
+            subtask.done ? "text-ink-muted line-through decoration-ink-faint/60" : "text-ink"
           }`}
         />
 
