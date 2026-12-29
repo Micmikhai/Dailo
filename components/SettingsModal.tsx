@@ -41,11 +41,11 @@ function KeyField({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <label htmlFor={id} className="text-[13px] font-medium text-ink">
+        <label htmlFor={id} className="text-[14px] font-semibold text-ink">
           {label}
         </label>
         {canClear && (
-          <button type="button" className="text-link text-[12px]" onClick={onClear}>
+          <button type="button" className="text-link px-1 text-[13px]" onClick={onClear}>
             Clear key
           </button>
         )}
@@ -60,7 +60,7 @@ function KeyField({
         spellCheck={false}
         className="field mt-2"
       />
-      <p className="mt-1.5 text-[12px] leading-relaxed text-ink-muted">{helper}</p>
+      <p className="mt-1.5 text-[13px] leading-relaxed text-ink-muted">{helper}</p>
     </div>
   );
 }
@@ -180,19 +180,16 @@ export function SettingsModal({ settings, onClose, onSave, onClearKey }: Setting
       <div className="flex max-h-[min(88vh,48rem)] flex-col">
         <header className="flex items-start justify-between gap-4 border-b border-rule px-5 py-5 sm:px-7">
           <div>
-            <h2
-              id="settings-title"
-              className="font-display text-[21px] font-semibold tracking-[-0.02em] text-ink"
-            >
+            <h2 id="settings-title" className="m-0 text-[24px] leading-tight font-extrabold text-ink">
               Settings
             </h2>
-            <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
+            <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
               Connect an AI provider to break tasks into subtasks.
             </p>
           </div>
           <button
             type="button"
-            className="icon-btn -mt-1 -mr-1"
+            className="icon-btn -mt-1 -mr-2"
             aria-label="Close settings"
             title="Close settings"
             onClick={onClose}
@@ -207,21 +204,21 @@ export function SettingsModal({ settings, onClose, onSave, onClearKey }: Setting
           noValidate
           className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-7"
         >
-          <p className="rounded-lg border-l-[3px] border-cobalt bg-cobalt-soft/70 px-3.5 py-3 text-[12px] leading-relaxed text-ink">
+          <p className="m-0 rounded-xl border-l-[3px] border-cobalt bg-cobalt-soft/70 px-4 py-3 text-[13px] leading-relaxed text-ink">
             Keys stay in this browser. An API key is sent only to the provider you select, and
             only when you run an AI action.
           </p>
 
-          <fieldset className="mt-5">
-            <legend className="text-[13px] font-semibold text-ink">Provider</legend>
+          <fieldset className="m-0 mt-5 border-0 p-0">
+            <legend className="p-0 text-[14px] font-bold text-ink">Provider</legend>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               {(["openrouter", "openai"] as const).map((providerId) => (
                 <label
                   key={providerId}
-                  className={`flex cursor-pointer items-start gap-2.5 rounded-xl border px-3.5 py-3 text-[13px] transition-colors ${
+                  className={`flex cursor-pointer items-start gap-2.5 rounded-xl border px-4 py-3 text-[14px] transition-colors ${
                     provider === providerId
-                      ? "border-cobalt bg-cobalt-soft/70 ring-1 ring-cobalt/25"
-                      : "border-rule bg-sheet hover:border-rule-strong"
+                      ? "border-cobalt bg-cobalt-soft/60 ring-1 ring-cobalt"
+                      : "border-rule-strong bg-sheet hover:border-cobalt"
                   }`}
                 >
                   <input
@@ -233,10 +230,10 @@ export function SettingsModal({ settings, onClose, onSave, onClearKey }: Setting
                     className="mt-0.5 accent-cobalt"
                   />
                   <span>
-                    <span className="block font-medium text-ink">
+                    <span className="block font-semibold text-ink">
                       {AI_PROVIDER_LABEL[providerId]}
                     </span>
-                    <span className="mt-0.5 block text-[12px] leading-relaxed text-ink-muted">
+                    <span className="mt-0.5 block text-[13px] leading-relaxed text-ink-muted">
                       {providerId === "openrouter"
                         ? "Free presets with automatic fallback."
                         : "Your OpenAI model. No free fallback."}
@@ -247,7 +244,7 @@ export function SettingsModal({ settings, onClose, onSave, onClearKey }: Setting
             </div>
           </fieldset>
 
-          <div className="mt-6 border-t border-dotted border-rule-strong pt-5">
+          <div className="mt-6 border-t border-rule pt-5">
             <KeyField
               id="openrouter-key"
               label="OpenRouter API key"
@@ -296,14 +293,14 @@ export function SettingsModal({ settings, onClose, onSave, onClearKey }: Setting
               </div>
             </div>
 
-            <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">
+            <p className="mt-2 text-[13px] leading-relaxed text-ink-muted">
               Presets are free OpenRouter models (ids ending in :free), checked against
               OpenRouter&apos;s public model list. If the selected model fails or is rate-limited,
               the other free presets are tried in order.
             </p>
           </div>
 
-          <div className="mt-6 border-t border-dotted border-rule-strong pt-5">
+          <div className="mt-6 border-t border-rule pt-5">
             <KeyField
               id="openai-key"
               label="OpenAI API key"
@@ -329,7 +326,7 @@ export function SettingsModal({ settings, onClose, onSave, onClearKey }: Setting
                 spellCheck={false}
                 className="field text-[13px]"
               />
-              <p className="mt-1.5 text-[12px] leading-relaxed text-ink-muted">
+              <p className="mt-1.5 text-[13px] leading-relaxed text-ink-muted">
                 No automatic fallback. If this model is unavailable, enter another model id.
               </p>
             </div>
@@ -340,15 +337,15 @@ export function SettingsModal({ settings, onClose, onSave, onClearKey }: Setting
           {error && (
             <p
               role="alert"
-              className="mb-3 rounded-lg border-l-[3px] border-danger bg-danger-soft/70 px-3 py-2 text-[13px] leading-relaxed text-ink"
+              className="mb-3 rounded-xl border-l-[3px] border-danger bg-danger-soft px-4 py-2.5 text-[14px] leading-relaxed text-danger-deep"
             >
               {error}
             </p>
           )}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[12px] text-ink-muted">
+            <p className="m-0 text-[13px] text-ink-muted">
               Active provider:{" "}
-              <span className="font-medium text-ink">{AI_PROVIDER_LABEL[provider]}</span>
+              <span className="font-semibold text-ink">{AI_PROVIDER_LABEL[provider]}</span>
             </p>
             <div className="flex items-center gap-2">
               <button type="button" className="btn btn-quiet" onClick={onClose}>

@@ -50,13 +50,11 @@ export function TaskComposer({ selectedDate, onAdd, onCancel }: TaskComposerProp
       onSubmit={handleSubmit}
       noValidate
       aria-label="Add task"
-      className="border-b border-dotted border-rule-strong bg-surface px-4 py-5 sm:px-6 sm:py-6"
+      className="rounded-2xl border border-rule bg-sheet p-5"
     >
-      <div className="flex items-baseline justify-between gap-4">
-        <h2 className="font-display text-[17px] font-semibold tracking-[-0.02em] text-ink">
-          Add task
-        </h2>
-        <button type="button" className="text-link text-[13px]" onClick={onCancel}>
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="m-0 text-[20px] leading-snug font-bold text-ink">Add task</h2>
+        <button type="button" className="btn btn-quiet -mr-2 px-3" onClick={onCancel}>
           Cancel
         </button>
       </div>
@@ -82,7 +80,11 @@ export function TaskComposer({ selectedDate, onAdd, onCancel }: TaskComposerProp
           aria-describedby={error ? "new-task-title-error" : undefined}
         />
         {error && (
-          <p id="new-task-title-error" role="alert" className="mt-1.5 text-[13px] text-danger">
+          <p
+            id="new-task-title-error"
+            role="alert"
+            className="mt-1.5 text-[14px] leading-relaxed text-danger"
+          >
             {error}
           </p>
         )}
@@ -90,7 +92,7 @@ export function TaskComposer({ selectedDate, onAdd, onCancel }: TaskComposerProp
 
       <div className="mt-4">
         <label htmlFor="new-task-notes" className="field-label">
-          Notes <span className="font-normal text-ink-faint">(optional)</span>
+          Notes <span className="font-normal text-ink-muted">(optional)</span>
         </label>
         <textarea
           id="new-task-notes"

@@ -70,13 +70,10 @@ export function SubtaskSection({
   return (
     <section aria-labelledby={headingId}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3
-          id={headingId}
-          className="font-display text-[15px] font-semibold tracking-[-0.015em] text-ink"
-        >
+        <h3 id={headingId} className="m-0 text-[15px] leading-snug font-bold text-ink">
           Subtasks
         </h3>
-        <p className="flex flex-wrap items-baseline gap-x-4 gap-y-0.5 text-[12px] tabular-nums text-ink-muted">
+        <p className="m-0 flex flex-wrap items-baseline gap-x-4 gap-y-0.5 text-[13px] tabular-nums text-ink-muted">
           <span>
             {task.subtasks.length === 0
               ? "None yet"
@@ -84,17 +81,17 @@ export function SubtaskSection({
           </span>
           <span>
             Estimated total:{" "}
-            <span className="font-medium text-ink">{formatMinutes(totalEstimate)}</span>
+            <span className="font-semibold text-ink">{formatMinutes(totalEstimate)}</span>
           </span>
         </p>
       </div>
 
       {task.subtasks.length === 0 ? (
-        <p className="mt-2 text-[13px] leading-relaxed text-ink-muted">
+        <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">
           No subtasks yet. Add one below, or use AI to draft a few.
         </p>
       ) : (
-        <ul className="mt-3 divide-y divide-dotted divide-rule-strong border-t border-dotted border-rule-strong">
+        <ul className="mt-3 divide-y divide-dashed divide-rule border-y border-dashed border-rule">
           {task.subtasks.map((subtask, index) => (
             <SubtaskRow
               key={subtask.id}
@@ -158,10 +155,7 @@ export function SubtaskSection({
           />
         </div>
 
-        <button
-          type="submit"
-          className="btn btn-secondary h-9 min-h-9 px-3.5 text-[13px]"
-        >
+        <button type="submit" className="btn btn-secondary">
           Add subtask
         </button>
       </form>
@@ -170,7 +164,7 @@ export function SubtaskSection({
         <p
           id={`new-subtask-error-${task.id}`}
           role="alert"
-          className="mt-2 text-[13px] text-danger"
+          className="mt-2 text-[14px] leading-relaxed text-danger"
         >
           {error}
         </p>

@@ -1,5 +1,6 @@
 import { formatLongDate } from "@/lib/dates";
 import { ChevronLeftIcon, ChevronRightIcon } from "./icons";
+import { WeekStrip } from "./WeekStrip";
 
 interface DayHeadingProps {
   selectedDate: string;
@@ -10,12 +11,10 @@ interface DayHeadingProps {
   onToday: () => void;
 }
 
-/** Splits "Sunday, 27 December" into the three lines of the calendar leaf. */
-function splitLongDate(longDate: string) {
-  const match = /^([^,]+), (\d{1,2}) (.+)$/.exec(longDate);
-  if (!match) return null;
-
-  return { weekday: match[1], day: match[2], month: match[3] };
+/** "28 December" from the shared long-date formatter, without the weekday. */
+function formatDayAndMonth(dayKey: string): string {
+  const match = /^[^,]+, (.+)$/.exec(formatLongDate(dayKey));
+  return match ? match[1] : formatLongDate(dayKey);
 }
 
 export function DayHeading({
@@ -26,76 +25,63 @@ export function DayHeading({
   onNext,
   onToday,
 }: DayHeadingProps) {
-  const longDate = formatLongDate(selectedDate);
-  const parts = splitLongDate(longDate);
+  const dayAndMonth = formatDayAndMonth(selectedDate);
+  const title = selectedDate === today ? `Today, ${dayAndMonth}` : dayAndMonth;
 
   return (
-    <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-      <h1 id="day-heading" className="sr-only">
-        {longDate}
-      </h1>
-
-      <div aria-hidden="true" className="min-w-0 select-none">
-        {parts ? (
-          <>
-            <span className="block text-[0.95rem] leading-none font-medium text-cobalt sm:text-[1.05rem]">
-              {parts.weekday}
-            </span>
-            <span className="mt-1 block font-display text-[clamp(4.5rem,12vw,7.25rem)] leading-[0.82] font-bold tracking-[-0.055em] text-ink">
-              {parts.day}
-            </span>
-            <span className="mt-1.5 block text-[0.95rem] leading-none text-ink-muted sm:text-[1.05rem]">
-              {parts.month}
-            </span>
-          </>
-        ) : (
-          <span className="block font-display text-[clamp(2.5rem,6vw,4rem)] leading-[0.95] font-semibold tracking-[-0.03em] text-ink">
-            {longDate}
-          </span>
-        )}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:pb-0.5">
-        <button
-          type="button"
-          className="icon-btn icon-btn-bordered"
-          aria-label="Previous day"
-          title="Previous day"
-          onClick={onPrevious}
+    <>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h1
+          id="day-heading"
+          className="m-0 min-w-0 text-[28px] leading-tight font-extrabold text-ink sm:text-[40px]"
         >
-          <ChevronLeftIcon className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          className="icon-btn icon-btn-bordered"
-          aria-label="Next day"
-          title="Next day"
-          onClick={onNext}
-        >
-          <ChevronRightIcon className="h-4 w-4" />
-        </button>
+          {title}
+        </h1>
 
-        <div className="sm:ml-1">
-          <label htmlFor="day-picker" className="sr-only">
-            Choose a date
-          </label>
-          <input
-            id="day-picker"
-            type="date"
-            value={selectedDate}
-            onChange={(event) => {
-              if (event.target.value) onSelectDate(event.target.value);
-            }}
-            className="field field-sm w-[9.75rem] tabular-nums"
-          />
-        </div>
-
-        {selectedDate !== today && (
-          <button type="button" className="btn btn-quiet text-[13px]" onClick={onToday}>
-            Go to today
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            className="icon-btn icon-btn-bordered"
+            aria-label="Previous day"
+            title="Previous day"
+            onClick={onPrevious}
+          >
+            <ChevronLeftIcon className="h-4 w-4" />
           </button>
-        )}
+          <button
+            type="button"
+            className="icon-btn icon-btn-bordered"
+            aria-label="Next day"
+            title="Next day"
+            onClick={onNext}
+          >
+            <ChevronRightIcon className="h-4 w-4" />
+          </button>
+
+          <div>
+            <label htmlFor="day-picker" className="sr-only">
+              Choose a date
+            </label>
+            <input
+              id="day-picker"
+              type="date"
+              value={selectedDate}
+              onChange={(event) => {
+                if (event.target.value) onSelectDate(event.target.value);
+              }}
+              className="field w-[9.75rem] cursor-pointer tabular-nums"
+            />
+          </div>
+
+          {selectedDate !== today && (
+            <button type="button" className="btn btn-secondary" onClick={onToday}>
+              Go to today
+            </button>
+          )}
+        </div>
       </div>
-    </div>
+
+      <WeekStrip selectedDate={selectedDate} onSelectDate={onSelectDate} />
+    </>
   );
 }

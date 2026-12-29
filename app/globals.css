@@ -1,28 +1,29 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #eef2f6;
-  --color-sheet: #fafcfe;
-  --color-ink: #13253a;
-  --color-ink-muted: #4c6076;
-  --color-ink-faint: #556a80;
-  --color-cobalt: #1f4fa5;
+  --color-paper: #e6eeff;
+  --color-sheet: #ffffff;
+  --color-ink: #1e4ea5;
+  --color-ink-muted: #4a5875;
+  --color-ink-faint: #5c6b8a;
+  /* Disabled text and unchecked box borders; dark enough to stay readable (4.24:1 on white). */
+  --color-ink-disabled: #6e7b98;
+  --color-cobalt: #1e4ea5;
   --color-cobalt-deep: #173b80;
-  --color-cobalt-soft: #dbe7f6;
-  --color-marigold: #f2b441;
-  --color-marigold-deep: #a4650a;
-  --color-marigold-light: #ffdb94;
-  --color-marigold-soft: #fdf4e3;
-  --color-surface: #e8f0f8;
-  --color-surface-deep: #d9e5f1;
-  --color-rule: #cfdae6;
-  --color-rule-strong: #a9bdd2;
+  --color-cobalt-soft: #d6e2fb;
+  --color-marigold: #f5b83d;
+  --color-marigold-soft: #fff8ea;
+  --color-surface: #f2f6ff;
+  --color-rule: #cbd8f0;
+  --color-rule-strong: #b4c6e8;
+  --color-dashed-line: #a9b8d6;
+  --color-track: #5f82c4;
   --color-danger: #b23a2b;
   --color-danger-deep: #8e2a1e;
-  --color-danger-soft: #f7e4e0;
+  --color-danger-soft: #f9e7e3;
 
-  --font-sans: var(--font-plex), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-bricolage), "Trebuchet MS", ui-sans-serif, sans-serif;
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
 }
 
 @layer base {
@@ -49,8 +50,17 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cobalt);
+    outline: 2px solid var(--color-ink);
     outline-offset: 2px;
+  }
+
+  /* Surfaces that are already ink blue need a focus ring that reads on blue. */
+  .on-blue :focus-visible {
+    outline-color: var(--color-marigold);
+  }
+
+  .on-blue .btn-accent:focus-visible {
+    outline-color: #ffffff;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -72,36 +82,32 @@
     left: 0.75rem;
     z-index: 100;
     transform: translateY(-200%);
-    border-radius: 6px;
-    background-color: var(--color-ink);
-    padding: 0.65rem 0.9rem;
-    color: var(--color-paper);
-    font-size: 0.875rem;
-    font-weight: 500;
+    border-radius: 10px;
+    background-color: var(--color-cobalt);
+    padding: 0.7rem 1rem;
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 600;
   }
 
   .skip-link:focus {
     transform: translateY(0);
   }
 
-  .sheet {
-    border: 1px solid var(--color-rule);
-    border-radius: 16px;
-    background-color: var(--color-sheet);
-  }
-
   .btn {
     display: inline-flex;
-    min-height: 2.5rem;
+    min-height: 2.75rem;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
+    gap: 0.4rem;
     white-space: nowrap;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    padding: 0 1rem;
-    font-size: 0.875rem;
-    font-weight: 500;
+    border: 1px solid var(--color-rule-strong);
+    border-radius: 10px;
+    padding: 0 0.75rem;
+    background-color: #ffffff;
+    color: var(--color-ink);
+    font-size: 1rem;
+    font-weight: 400;
     line-height: 1;
     cursor: pointer;
     transition:
@@ -112,48 +118,80 @@
 
   .btn:disabled {
     cursor: not-allowed;
-    opacity: 0.55;
+    color: var(--color-ink-disabled);
   }
 
   .btn-primary {
+    border-color: var(--color-cobalt);
     background-color: var(--color-cobalt);
-    color: #f7fbff;
+    color: #ffffff;
+    font-weight: 600;
   }
 
   .btn-primary:hover:not(:disabled) {
+    border-color: var(--color-cobalt-deep);
     background-color: var(--color-cobalt-deep);
+  }
+
+  .btn-primary:disabled {
+    color: #ffffff;
+    opacity: 0.55;
+  }
+
+  /* Deep ink on amber: 5.98:1 at rest, 5.13:1 on the darker hover amber (AA for 16px/600). */
+  .btn-accent {
+    border-color: var(--color-marigold);
+    background-color: var(--color-marigold);
+    color: var(--color-cobalt-deep);
+    font-weight: 600;
+  }
+
+  .btn-accent:hover:not(:disabled) {
+    border-color: #e9a921;
+    background-color: #e9a921;
+  }
+
+  .btn-accent:disabled {
+    color: var(--color-cobalt-deep);
+    opacity: 0.55;
   }
 
   .btn-secondary {
     border-color: var(--color-rule-strong);
-    background-color: var(--color-sheet);
+    background-color: #ffffff;
     color: var(--color-ink);
   }
 
   .btn-secondary:hover:not(:disabled) {
     border-color: var(--color-cobalt);
-    background-color: var(--color-cobalt-soft);
-    color: var(--color-cobalt-deep);
+    background-color: var(--color-surface);
   }
 
   .btn-quiet {
+    border-color: transparent;
     background-color: transparent;
-    padding: 0 0.6rem;
-    color: var(--color-ink-muted);
-  }
-
-  .btn-quiet:hover:not(:disabled) {
-    background-color: var(--color-surface);
     color: var(--color-ink);
   }
 
+  .btn-quiet:hover:not(:disabled) {
+    background-color: var(--color-cobalt-soft);
+  }
+
   .btn-danger {
+    border-color: var(--color-danger);
     background-color: var(--color-danger);
-    color: #fffaf8;
+    color: #ffffff;
+    font-weight: 600;
   }
 
   .btn-danger:hover:not(:disabled) {
+    border-color: var(--color-danger-deep);
     background-color: var(--color-danger-deep);
+  }
+
+  .btn-danger:disabled {
+    color: #ffffff;
+    opacity: 0.55;
   }
 
   .btn-danger-quiet {
@@ -168,15 +206,15 @@
 
   .icon-btn {
     display: inline-flex;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.75rem;
+    height: 2.75rem;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
     border: 1px solid transparent;
-    border-radius: 8px;
+    border-radius: 10px;
     background-color: transparent;
-    color: var(--color-ink-muted);
+    color: var(--color-ink);
     cursor: pointer;
     transition:
       background-color 140ms ease,
@@ -185,44 +223,45 @@
   }
 
   .icon-btn:hover:not(:disabled) {
-    background-color: var(--color-surface-deep);
+    background-color: var(--color-cobalt-soft);
     color: var(--color-ink);
   }
 
   .icon-btn:disabled {
     cursor: not-allowed;
-    opacity: 0.3;
+    color: var(--color-ink-disabled);
   }
 
   .icon-btn-bordered {
     border-color: var(--color-rule-strong);
-    background-color: var(--color-sheet);
+    background-color: #ffffff;
+    color: var(--color-ink);
   }
 
   .icon-btn-bordered:hover:not(:disabled) {
     border-color: var(--color-cobalt);
-    background-color: var(--color-cobalt-soft);
-    color: var(--color-cobalt-deep);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
   }
 
   .field-label {
     display: block;
-    margin-bottom: 0.4rem;
-    color: var(--color-ink-muted);
-    font-size: 0.75rem;
-    font-weight: 500;
+    margin-bottom: 0.35rem;
+    color: var(--color-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
   }
 
   .field {
     display: block;
     width: 100%;
-    min-height: 2.5rem;
+    min-height: 2.75rem;
     border: 1px solid var(--color-rule-strong);
-    border-radius: 8px;
-    background-color: var(--color-sheet);
-    padding: 0.5rem 0.7rem;
+    border-radius: 10px;
+    background-color: #ffffff;
+    padding: 0.5rem 0.75rem;
     color: var(--color-ink);
-    font-size: 0.875rem;
+    font-size: 1rem;
     line-height: 1.4;
     transition:
       border-color 140ms ease,
@@ -235,7 +274,7 @@
   }
 
   .field:hover {
-    border-color: var(--color-ink-muted);
+    border-color: var(--color-ink-disabled);
   }
 
   .field:focus {
@@ -243,18 +282,18 @@
   }
 
   .field-sm {
-    min-height: 2.25rem;
-    padding: 0.3rem 0.6rem;
-    font-size: 0.8125rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.9375rem;
   }
 
   textarea.field {
-    min-height: 4.5rem;
+    min-height: 5rem;
     resize: vertical;
   }
 
   .text-link {
-    color: var(--color-cobalt-deep);
+    color: var(--color-cobalt);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
@@ -262,16 +301,16 @@
   }
 
   .text-link:hover {
-    color: var(--color-ink);
+    color: var(--color-cobalt-deep);
   }
 
   .quiet-field {
     border: 1px solid transparent;
     border-radius: 6px;
     background-color: transparent;
-    padding: 0.28rem 0.4rem;
+    padding: 0.35rem 0.45rem;
     color: var(--color-ink);
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     line-height: 1.35;
     transition:
       border-color 140ms ease,
@@ -285,12 +324,12 @@
 
   .quiet-field:hover {
     border-color: var(--color-rule);
-    background-color: var(--color-sheet);
+    background-color: #ffffff;
   }
 
   .quiet-field:focus {
     border-color: var(--color-cobalt);
-    background-color: var(--color-sheet);
+    background-color: #ffffff;
   }
 
   .settings-dialog {
@@ -298,15 +337,15 @@
     max-height: min(88vh, 50rem);
     margin: auto;
     overflow: hidden;
-    border: 1px solid var(--color-rule-strong);
-    border-radius: 18px;
-    background-color: var(--color-sheet);
+    border: 1px solid var(--color-rule);
+    border-radius: 20px;
+    background-color: #ffffff;
     padding: 0;
     color: var(--color-ink);
-    box-shadow: 0 24px 64px rgba(19, 37, 58, 0.24);
+    box-shadow: 0 24px 64px rgba(23, 59, 128, 0.28);
   }
 
   .settings-dialog::backdrop {
-    background-color: rgba(19, 37, 58, 0.45);
+    background-color: rgba(14, 34, 78, 0.45);
   }
 }

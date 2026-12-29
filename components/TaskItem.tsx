@@ -4,11 +4,11 @@ import { useState, type DragEvent } from "react";
 import type { AiSettings } from "@/lib/ai/types";
 import { formatMinutes } from "@/lib/format";
 import { taskEstimatedMinutes } from "@/lib/tasks/summary";
-import { PRIORITY_LABEL, type Priority, type Task } from "@/lib/tasks/types";
+import type { Task } from "@/lib/tasks/types";
 import {
+  ArrowDownIcon,
+  ArrowUpIcon,
   CheckIcon,
-  ChevronDownIcon,
-  ChevronUpIcon,
   GripIcon,
 } from "./icons";
 import { TaskEditor } from "./TaskEditor";
@@ -31,12 +31,6 @@ interface TaskItemProps {
   onSubtasksAdded: () => void;
   onOpenSettings: () => void;
 }
-
-const PRIORITY_DOT_CLASS: Record<Priority, string> = {
-  high: "bg-marigold-deep",
-  medium: "bg-cobalt/70",
-  low: "border-[1.5px] border-ink-faint bg-transparent",
-};
 
 export function TaskItem({
   task,
@@ -66,6 +60,7 @@ export function TaskItem({
   const subtaskCount = task.subtasks.length;
   const doneSubtaskCount = task.subtasks.filter((subtask) => subtask.done).length;
   const editorId = `task-editor-${task.id}`;
+  const notes = task.notes.trim();
 
   function handleMoveUp() {
     if (previousTask) {
@@ -85,142 +80,158 @@ export function TaskItem({
 
   return (
     <li
-      className={isDragging ? "opacity-45" : isDropTarget ? "bg-cobalt-soft/70" : undefined}
+      data-priority={task.priority}
+      className={isDragging ? "opacity-50" : undefined}
       onDragOver={onDragOver}
       onDrop={onDrop}
     >
-      <div className="flex items-start gap-2.5 px-4 py-4 transition-colors hover:bg-surface/50 sm:gap-3 sm:px-6 sm:py-[1.1rem]">
-        <span
-          aria-hidden="true"
-          draggable={!isEditing}
-          onDragStart={onDragStart}
-          onDragEnd={onDragEnd}
-          title="Drag to reorder within the same priority"
-          className={`mt-[4px] hidden shrink-0 select-none text-ink-faint sm:inline-flex ${
-            isEditing ? "opacity-30" : "cursor-grab active:cursor-grabbing"
-          }`}
-        >
-          <GripIcon className="h-4 w-4" />
-        </span>
+      <article
+        className={`flex flex-col gap-[14px] rounded-2xl border bg-sheet p-5 transition-colors ${
+          isDropTarget ? "border-cobalt bg-surface" : "border-rule"
+        }`}
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            aria-label="Drag to reorder"
+            title="Drag to reorder within the same priority"
+            draggable={!isEditing}
+            onDragStart={onDragStart}
+            onDragEnd={onDragEnd}
+            className={`icon-btn icon-btn-bordered ${
+              isEditing
+                ? "cursor-default text-ink-disabled"
+                : "cursor-grab active:cursor-grabbing"
+            }`}
+          >
+            <GripIcon className="h-4 w-4" />
+          </button>
 
-        <button
-          type="button"
-          role="checkbox"
-          aria-checked={task.done}
-          aria-label={
-            task.done
-              ? `Mark "${task.title}" as not done`
-              : `Mark "${task.title}" as done`
-          }
-          onClick={() => actions.toggleTaskDone(task.id)}
-          className={`mt-[1px] flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border-[1.5px] transition-colors ${
-            task.done
-              ? "border-cobalt bg-cobalt text-white"
-              : "border-rule-strong bg-sheet text-transparent hover:border-cobalt"
-          }`}
-        >
-          <CheckIcon className="h-3 w-3" />
-        </button>
+          {/* 44px hit area around the 24px box; negative margins keep the visual layout unchanged. */}
+          <button
+            type="button"
+            role="checkbox"
+            aria-checked={task.done}
+            aria-label={
+              task.done
+                ? `Mark "${task.title}" as not done`
+                : `Mark "${task.title}" as done`
+            }
+            onClick={() => actions.toggleTaskDone(task.id)}
+            className="group -m-[10px] flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[10px]"
+          >
+            <span
+              aria-hidden="true"
+              className={`flex h-6 w-6 items-center justify-center rounded-md border-2 transition-colors ${
+                task.done
+                  ? "border-cobalt bg-cobalt text-white"
+                  : "border-ink-disabled bg-white text-transparent group-hover:border-cobalt"
+              }`}
+            >
+              <CheckIcon className="h-3.5 w-3.5" />
+            </span>
+          </button>
 
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
+          <h3 className="m-0 min-w-0 flex-1 text-[22px] leading-snug font-bold sm:text-[24px]">
             <button
               type="button"
               onClick={handleToggleEditing}
               aria-expanded={isEditing}
               aria-controls={isEditing ? editorId : undefined}
-              className={`max-w-full cursor-pointer text-left text-[15px] leading-snug font-medium tracking-[-0.005em] transition-colors hover:text-cobalt-deep ${
+              className={`max-w-full cursor-pointer text-left break-words transition-colors hover:text-cobalt-deep ${
                 task.done
-                  ? "text-ink-muted line-through decoration-ink-faint/60"
+                  ? "text-ink-muted line-through decoration-2"
                   : "text-ink"
               }`}
             >
               {task.title}
             </button>
+          </h3>
 
-            <div className="ml-auto flex shrink-0 items-center gap-0.5">
-              <button
-                type="button"
-                className="icon-btn h-8 w-8"
-                aria-label={`Move "${task.title}" up`}
-                title={canMoveUp ? "Move up" : "Only tasks with the same priority can be reordered"}
-                disabled={!canMoveUp}
-                onClick={handleMoveUp}
-              >
-                <ChevronUpIcon className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                className="icon-btn h-8 w-8"
-                aria-label={`Move "${task.title}" down`}
-                title={
-                  canMoveDown ? "Move down" : "Only tasks with the same priority can be reordered"
-                }
-                disabled={!canMoveDown}
-                onClick={handleMoveDown}
-              >
-                <ChevronDownIcon className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                className="btn btn-quiet h-8 min-h-8 px-2 text-[12px]"
-                onClick={handleToggleEditing}
-                aria-expanded={isEditing}
-                aria-controls={isEditing ? editorId : undefined}
-              >
-                {isEditing ? "Close" : "Edit"}
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-ink-muted">
-            <span className="inline-flex items-center gap-1.5">
-              <span
-                aria-hidden="true"
-                className={`inline-block h-2 w-2 rounded-full ${PRIORITY_DOT_CLASS[task.priority]}`}
-              />
-              <span className="sr-only">Priority: </span>
-              {PRIORITY_LABEL[task.priority]}
-            </span>
-
-            {estimateMinutes > 0 && (
-              <span className="font-medium tabular-nums text-cobalt">
-                {formatMinutes(estimateMinutes)}
-              </span>
-            )}
-
-            {subtaskCount > 0 && (
-              <span className="tabular-nums">
-                {doneSubtaskCount} of {subtaskCount} subtasks done
-              </span>
-            )}
-          </div>
-
-          {task.notes.trim() && !isEditing && (
-            <p className="mt-2 line-clamp-2 max-w-[64ch] text-[13px] leading-relaxed text-ink-muted">
-              {task.notes.trim()}
-            </p>
+          {estimateMinutes > 0 && (
+            <b className="shrink-0 text-base leading-snug tabular-nums">
+              {formatMinutes(estimateMinutes)}
+            </b>
           )}
-        </div>
-      </div>
 
-      {isEditing && (
-        <div
-          id={editorId}
-          className="border-t border-dotted border-rule-strong bg-surface px-4 pt-5 pr-4 pb-5 pl-[2.875rem] sm:pr-6 sm:pl-[5.25rem]"
-        >
-          <TaskEditor
-            task={task}
-            settings={settings}
-            actions={actions}
-            onClose={() => setIsEditing(false)}
-            onSaved={onSaved}
-            onDeleted={onDeleted}
-            onSubtasksAdded={onSubtasksAdded}
-            onOpenSettings={onOpenSettings}
-          />
+          <div className="flex basis-full justify-end gap-2 sm:basis-auto">
+            <button
+              type="button"
+              className="icon-btn icon-btn-bordered"
+              aria-label={`Move "${task.title}" up`}
+              title={canMoveUp ? "Move up" : "Only tasks with the same priority can be reordered"}
+              disabled={!canMoveUp}
+              onClick={handleMoveUp}
+            >
+              <ArrowUpIcon className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              className="icon-btn icon-btn-bordered"
+              aria-label={`Move "${task.title}" down`}
+              title={canMoveDown ? "Move down" : "Only tasks with the same priority can be reordered"}
+              disabled={!canMoveDown}
+              onClick={handleMoveDown}
+            >
+              <ArrowDownIcon className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary px-3"
+              onClick={handleToggleEditing}
+              aria-expanded={isEditing}
+              aria-controls={isEditing ? editorId : undefined}
+            >
+              {isEditing ? "Close" : "Edit"}
+            </button>
+          </div>
         </div>
-      )}
+
+        {notes && !isEditing && (
+          <p className="m-0 line-clamp-2 max-w-[70ch] text-base leading-snug text-ink-muted">
+            {notes}
+          </p>
+        )}
+
+        {subtaskCount > 0 && (
+          <>
+            <div
+              aria-hidden="true"
+              className="grid gap-[6px]"
+              style={{ gridTemplateColumns: `repeat(${subtaskCount}, minmax(0, 1fr))` }}
+            >
+              {task.subtasks.map((subtask) => (
+                <span
+                  key={subtask.id}
+                  className={`h-2 rounded-[4px] ${subtask.done ? "bg-cobalt" : "bg-rule"}`}
+                />
+              ))}
+            </div>
+            <span className="text-[14px] leading-snug text-ink">
+              {doneSubtaskCount} of {subtaskCount}{" "}
+              {subtaskCount === 1 ? "subtask" : "subtasks"} done
+            </span>
+          </>
+        )}
+
+        {isEditing && (
+          <div
+            id={editorId}
+            className="-mx-5 -mb-5 rounded-b-[15px] border-t border-dashed border-dashed-line bg-surface px-5 pt-5 pb-5"
+          >
+            <TaskEditor
+              task={task}
+              settings={settings}
+              actions={actions}
+              onClose={() => setIsEditing(false)}
+              onSaved={onSaved}
+              onDeleted={onDeleted}
+              onSubtasksAdded={onSubtasksAdded}
+              onOpenSettings={onOpenSettings}
+            />
+          </div>
+        )}
+      </article>
     </li>
   );
 }

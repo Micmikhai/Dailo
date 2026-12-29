@@ -113,7 +113,7 @@ export function TaskEditor({
 
         <div className="mt-4">
           <label htmlFor={fieldId("task-notes")} className="field-label">
-            Notes <span className="font-normal text-ink-faint">(optional)</span>
+            Notes <span className="font-normal text-ink-muted">(optional)</span>
           </label>
           <textarea
             id={fieldId("task-notes")}
@@ -165,34 +165,34 @@ export function TaskEditor({
         </div>
 
         {formError && (
-          <p id={fieldId("task-form-error")} role="alert" className="mt-3 text-[13px] text-danger">
+          <p
+            id={fieldId("task-form-error")}
+            role="alert"
+            className="mt-3 text-[14px] leading-relaxed text-danger"
+          >
             {formError}
           </p>
         )}
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <button type="submit" className="btn btn-primary h-9 min-h-9 text-[13px]">
+          <button type="submit" className="btn btn-primary">
             Save changes
           </button>
-          <button
-            type="button"
-            className="btn btn-quiet h-9 min-h-9 text-[13px]"
-            onClick={onClose}
-          >
+          <button type="button" className="btn btn-quiet" onClick={onClose}>
             Cancel
           </button>
         </div>
         {saveError && (
-          <p role="alert" className="mt-3 text-[13px] leading-relaxed text-danger">
+          <p role="alert" className="mt-3 text-[14px] leading-relaxed text-danger">
             {saveError}
           </p>
         )}
-        <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">
+        <p className="mt-3 text-[13px] leading-relaxed text-ink-muted">
           Task details save with Save changes. Subtask edits save right away.
         </p>
       </form>
 
-      <div className="mt-6 border-t border-dotted border-rule-strong pt-5">
+      <div className="mt-6 border-t border-dashed border-dashed-line pt-5">
         <SubtaskSection
           task={task}
           onAddSubtask={(draft) => actions.addSubtasks(task.id, [draft])}
@@ -204,7 +204,7 @@ export function TaskEditor({
         />
       </div>
 
-      <div className="mt-6 border-t border-dotted border-rule-strong pt-5">
+      <div className="mt-6 border-t border-dashed border-dashed-line pt-5">
         <AiBreakdown
           taskId={task.id}
           title={title}
@@ -219,11 +219,11 @@ export function TaskEditor({
         />
       </div>
 
-      <div className="mt-6 border-t border-dotted border-rule-strong pt-5">
+      <div className="mt-6 border-t border-dashed border-dashed-line pt-5">
         {!confirmingDelete ? (
           <button
             type="button"
-            className="btn btn-danger-quiet h-9 min-h-9 px-2 text-[13px]"
+            className="btn btn-danger-quiet px-3"
             onClick={() => setConfirmingDelete(true)}
           >
             Delete task
@@ -235,14 +235,14 @@ export function TaskEditor({
               aria-label="Confirm delete task"
               className="flex flex-wrap items-center gap-x-4 gap-y-3"
             >
-              <p className="text-[13px] leading-relaxed text-ink">
+              <p className="m-0 text-[14px] leading-relaxed text-ink">
                 Delete this task and its subtasks? This cannot be undone.
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   autoFocus
-                  className="btn btn-secondary h-9 min-h-9 text-[13px]"
+                  className="btn btn-secondary"
                   onClick={() => {
                     setConfirmingDelete(false);
                     setDeleteError(null);
@@ -250,17 +250,13 @@ export function TaskEditor({
                 >
                   Keep task
                 </button>
-                <button
-                  type="button"
-                  className="btn btn-danger h-9 min-h-9 text-[13px]"
-                  onClick={handleDelete}
-                >
+                <button type="button" className="btn btn-danger" onClick={handleDelete}>
                   Delete task
                 </button>
               </div>
             </div>
             {deleteError && (
-              <p role="alert" className="mt-3 text-[13px] leading-relaxed text-danger">
+              <p role="alert" className="mt-3 text-[14px] leading-relaxed text-danger">
                 {deleteError}
               </p>
             )}

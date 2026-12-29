@@ -1,16 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, IBM_Plex_Sans } from "next/font/google";
+import { Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 
-const plex = IBM_Plex_Sans({
+const sourceSans = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-plex",
-  display: "swap",
-});
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-bricolage",
+  weight: ["400", "600", "800"],
+  variable: "--font-source-sans",
   display: "swap",
 });
 
@@ -20,13 +15,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#eef2f6",
+  themeColor: "#e6eeff",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${plex.variable} ${bricolage.variable}`}>
+    <html lang="en" className={sourceSans.variable}>
       <body className="font-sans antialiased">
         <a href="#main-content" className="skip-link">
           Skip to main content

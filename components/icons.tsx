@@ -23,17 +23,6 @@ function Svg({ children, className, ...props }: IconProps & { children: ReactNod
   );
 }
 
-export function SettingsIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="M2 4h5.2M10.8 4H14M2 8h1.8M6.8 8H14M2 12h7.8M13.2 12H14" />
-      <circle cx="9" cy="4" r="1.6" />
-      <circle cx="5" cy="8" r="1.6" />
-      <circle cx="11.5" cy="12" r="1.6" />
-    </Svg>
-  );
-}
-
 export function PlusIcon(props: IconProps) {
   return (
     <Svg {...props}>
@@ -66,18 +55,18 @@ export function ChevronRightIcon(props: IconProps) {
   );
 }
 
-export function ChevronUpIcon(props: IconProps) {
+export function ArrowUpIcon(props: IconProps) {
   return (
     <Svg {...props}>
-      <path d="M3.5 10L8 5.5l4.5 4.5" />
+      <path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" />
     </Svg>
   );
 }
 
-export function ChevronDownIcon(props: IconProps) {
+export function ArrowDownIcon(props: IconProps) {
   return (
     <Svg {...props}>
-      <path d="M3.5 6L8 10.5 12.5 6" />
+      <path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" />
     </Svg>
   );
 }

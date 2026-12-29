@@ -79,6 +79,7 @@ export function SubtaskRow({ subtask, index, onToggle, onUpdate, onRemove }: Sub
 
   return (
     <li className="flex items-start gap-2 py-2.5">
+      {/* 44px hit area around the 20px box; margins keep the box where it was and avoid the title input. */}
       <button
         type="button"
         role="checkbox"
@@ -89,13 +90,18 @@ export function SubtaskRow({ subtask, index, onToggle, onUpdate, onRemove }: Sub
             : `Mark subtask "${subtask.title}" as done`
         }
         onClick={onToggle}
-        className={`mt-[3px] flex h-[18px] w-[18px] shrink-0 cursor-pointer items-center justify-center rounded-[5px] border-[1.5px] transition-colors ${
-          subtask.done
-            ? "border-cobalt bg-cobalt text-white"
-            : "border-rule-strong bg-sheet text-transparent hover:border-cobalt"
-        }`}
+        className="group -mt-[3px] -mr-2 -mb-3 -ml-3 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[10px]"
       >
-        <CheckIcon className="h-2.5 w-2.5" />
+        <span
+          aria-hidden="true"
+          className={`flex h-5 w-5 items-center justify-center rounded-md border-2 transition-colors ${
+            subtask.done
+              ? "border-cobalt bg-cobalt text-white"
+              : "border-ink-disabled bg-white text-transparent group-hover:border-cobalt"
+          }`}
+        >
+          <CheckIcon className="h-3 w-3" />
+        </span>
       </button>
 
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1 gap-y-1">
@@ -108,7 +114,7 @@ export function SubtaskRow({ subtask, index, onToggle, onUpdate, onRemove }: Sub
           maxLength={160}
           aria-label={`Subtask ${index + 1} title`}
           className={`quiet-field min-w-0 flex-1 basis-40 ${
-            subtask.done ? "text-ink-muted line-through decoration-ink-faint/60" : "text-ink"
+            subtask.done ? "text-ink-muted line-through decoration-ink-disabled" : "text-ink"
           }`}
         />
 
@@ -127,13 +133,13 @@ export function SubtaskRow({ subtask, index, onToggle, onUpdate, onRemove }: Sub
             aria-label={`Subtask ${index + 1} estimated minutes`}
             className="quiet-field w-[3.4rem] shrink-0 text-right tabular-nums text-ink-muted"
           />
-          <span className="text-[11px] text-ink-faint">min</span>
+          <span className="text-[12px] text-ink-muted">min</span>
         </span>
       </div>
 
       <button
         type="button"
-        className="icon-btn -mt-0.5 h-7 w-7 shrink-0"
+        className="icon-btn -mt-2 -mr-2 shrink-0"
         aria-label={`Remove subtask "${subtask.title}"`}
         title="Remove subtask"
         onClick={onRemove}

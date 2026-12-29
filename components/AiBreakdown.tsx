@@ -184,13 +184,10 @@ export function AiBreakdown({
     <section aria-labelledby={headingId} aria-busy={isLoading}>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-[54ch]">
-          <h3
-            id={headingId}
-            className="font-display text-[15px] font-semibold tracking-[-0.015em] text-ink"
-          >
+          <h3 id={headingId} className="m-0 text-[15px] leading-snug font-bold text-ink">
             AI subtasks
           </h3>
-          <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
+          <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
             Draft a few concrete steps from this task&apos;s title and notes. You can edit the
             suggestions before adding them.
           </p>
@@ -199,17 +196,17 @@ export function AiBreakdown({
         {!isPreviewing && (
           <button
             type="button"
-            className="btn btn-secondary h-9 min-h-9 text-[13px]"
+            className="btn btn-secondary"
             onClick={handleRun}
             disabled={isLoading}
           >
             {isLoading ? (
               <span
                 aria-hidden="true"
-                className="h-3.5 w-3.5 rounded-full border-2 border-current border-r-transparent motion-safe:animate-spin"
+                className="h-4 w-4 rounded-full border-2 border-current border-r-transparent motion-safe:animate-spin"
               />
             ) : (
-              <SparkleIcon className="h-3.5 w-3.5" />
+              <SparkleIcon className="h-4 w-4" />
             )}
             {isLoading ? "Breaking down..." : "Break down with AI"}
           </button>
@@ -219,11 +216,11 @@ export function AiBreakdown({
       {error && (
         <div
           role="alert"
-          className="mt-3 rounded-lg border-l-[3px] border-danger bg-danger-soft/70 px-3.5 py-2.5"
+          className="mt-3 rounded-xl border border-[#e6b9b0] bg-danger-soft px-4 py-3"
         >
-          <p className="text-[13px] leading-relaxed text-ink">{error.message}</p>
+          <p className="m-0 text-[14px] leading-relaxed text-danger-deep">{error.message}</p>
           {showSettingsLink && (
-            <button type="button" className="text-link mt-1 text-[13px]" onClick={onOpenSettings}>
+            <button type="button" className="text-link mt-1 text-[14px]" onClick={onOpenSettings}>
               Open settings
             </button>
           )}
@@ -231,30 +228,25 @@ export function AiBreakdown({
       )}
 
       {isPreviewing && (
-        <div className="mt-4 rounded-xl border border-dashed border-marigold-deep/40 bg-marigold-soft/70 p-4">
+        <div className="mt-4 rounded-2xl border border-dashed border-[#e3b35b] bg-marigold-soft p-4 sm:p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h4 className="font-display text-[14px] font-semibold tracking-[-0.01em] text-ink">
-              Suggested subtasks
-            </h4>
+            <h4 className="m-0 text-[15px] leading-snug font-bold text-ink">Suggested subtasks</h4>
             {resultMeta && (
-              <p className="text-[11px] text-ink-muted">
+              <p className="m-0 text-[12px] text-ink-muted">
                 Suggested by {resultMeta.model}
                 {resultMeta.usedFallback ? " (free fallback)" : ""}
               </p>
             )}
           </div>
-          <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
+          <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
             Edit or remove anything that does not fit. Nothing is added until you accept.
           </p>
 
-          <ul
-            aria-label="Suggested subtasks"
-            className="mt-3 border-t border-dashed border-marigold-deep/30"
-          >
+          <ul aria-label="Suggested subtasks" className="mt-3 border-t border-solid border-[#eed3a0]">
             {preview.map((item, index) => (
               <li
                 key={item.id}
-                className="flex flex-wrap items-center gap-2 border-b border-dashed border-marigold-deep/30 py-2.5 last:border-b-0"
+                className="flex flex-wrap items-center gap-2 border-b border-solid border-[#eed3a0] py-2.5 last:border-b-0"
               >
                 <input
                   type="text"
@@ -280,7 +272,7 @@ export function AiBreakdown({
                 />
                 <button
                   type="button"
-                  className="icon-btn h-8 w-8 shrink-0"
+                  className="icon-btn -my-1 shrink-0"
                   aria-label={`Remove suggested subtask ${index + 1}`}
                   title="Remove suggestion"
                   onClick={() => removePreview(item.id)}
@@ -292,13 +284,13 @@ export function AiBreakdown({
           </ul>
 
           {preview.length === 0 && (
-            <p className="mt-3 text-[13px] leading-relaxed text-ink-muted">
+            <p className="mt-3 text-[14px] leading-relaxed text-ink-muted">
               All suggestions were removed. Cancel to go back and run the breakdown again.
             </p>
           )}
 
           {previewError && (
-            <p role="alert" className="mt-2 text-[13px] text-danger">
+            <p role="alert" className="mt-2 text-[14px] text-danger">
               {previewError}
             </p>
           )}
@@ -306,17 +298,13 @@ export function AiBreakdown({
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <button
               type="button"
-              className="btn btn-primary h-9 min-h-9 text-[13px]"
+              className="btn btn-primary"
               onClick={handleAccept}
               disabled={preview.length === 0}
             >
               Accept subtasks
             </button>
-            <button
-              type="button"
-              className="btn btn-quiet h-9 min-h-9 text-[13px]"
-              onClick={handleCancelPreview}
-            >
+            <button type="button" className="btn btn-quiet" onClick={handleCancelPreview}>
               Cancel
             </button>
           </div>

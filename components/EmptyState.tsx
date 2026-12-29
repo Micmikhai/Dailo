@@ -6,17 +6,22 @@ interface EmptyStateProps {
 
 export function EmptyState({ onAddTask }: EmptyStateProps) {
   return (
-    <div className="px-4 py-10 sm:px-6 sm:py-14">
-      <p className="font-display text-[21px] font-semibold tracking-[-0.02em] text-ink">
-        Nothing planned for this day.
-      </p>
-      <p className="mt-2 max-w-[44ch] text-[14px] leading-relaxed text-ink-muted">
-        Add a task to start this page of your ledger. You can break it into steps now or later.
-      </p>
-      <button type="button" className="btn btn-primary mt-5" onClick={onAddTask}>
+    <section
+      aria-label="Empty day"
+      className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-rule bg-sheet p-5"
+    >
+      <div className="min-w-0">
+        <p className="m-0 text-[20px] leading-snug font-bold text-ink">
+          Nothing planned for this day.
+        </p>
+        <p className="mt-1 max-w-[52ch] text-[15px] leading-relaxed text-ink-muted">
+          Add a task to get started. You can break it into steps now or later.
+        </p>
+      </div>
+      <button type="button" className="btn btn-secondary" onClick={onAddTask}>
         <PlusIcon className="h-4 w-4" />
         Add task
       </button>
-    </div>
+    </section>
   );
 }

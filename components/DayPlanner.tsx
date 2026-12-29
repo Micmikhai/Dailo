@@ -10,9 +10,8 @@ import { loadSettings, normalizeSettings, persistSettings } from "@/lib/settings
 import { sortTasksForDay } from "@/lib/tasks/ordering";
 import { summarizeTasks } from "@/lib/tasks/summary";
 import { DayHeading } from "./DayHeading";
-import { PlusIcon } from "./icons";
+import { DaySummaryBar } from "./DaySummaryBar";
 import { SettingsModal } from "./SettingsModal";
-import { SideColumn } from "./SideColumn";
 import { SiteHeader } from "./SiteHeader";
 import { TaskComposer } from "./TaskComposer";
 import { TaskList } from "./TaskList";
@@ -103,6 +102,15 @@ export function DayPlanner() {
     setComposerOpen(false);
   }
 
+  function handleOpenComposer() {
+    setComposerOpen(true);
+    // The composer title autofocuses when it mounts; if it is already open, focus it again.
+    window.requestAnimationFrame(() => {
+      const field = document.getElementById("new-task-title");
+      if (field instanceof HTMLInputElement) field.focus();
+    });
+  }
+
   function handleAddTask(input: NewTaskInput): boolean {
     if (!addTask(input)) return false;
 
@@ -136,117 +144,97 @@ export function DayPlanner() {
 
   if (!hydrated || isLoading || !selectedDate || !today) {
     return (
-      <div className="min-h-screen">
-        <SiteHeader onOpenSettings={() => setSettingsOpen(true)} />
-        <main
-          id="main-content"
-          aria-busy="true"
-          className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-20 sm:px-8 sm:pt-10"
-        >
-          <p role="status" className="text-[13px] text-ink-muted">
-            Opening your ledger...
-          </p>
-          <div
-            aria-hidden="true"
-            className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:gap-10 xl:gap-14"
-          >
-            <div className="min-w-0">
-              <div className="h-3 w-20 rounded-full bg-cobalt-soft" />
-              <div className="mt-3 h-24 w-40 rounded-2xl bg-cobalt-soft" />
-              <div className="sheet mt-7 px-4 py-5 sm:px-6">
-                <div className="h-3.5 w-24 rounded-full bg-cobalt-soft" />
-                <div className="mt-7 h-4 w-11/12 rounded-full bg-cobalt-soft/70" />
-                <div className="mt-5 h-4 w-8/12 rounded-full bg-cobalt-soft/70" />
-                <div className="mt-5 h-4 w-9/12 rounded-full bg-cobalt-soft/70" />
+      <div className="min-h-screen p-4 sm:p-6">
+        <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-4 sm:gap-6">
+          <SiteHeader onOpenSettings={() => setSettingsOpen(true)} />
+          <main id="main-content" aria-busy="true" className="flex flex-col gap-4 sm:gap-6">
+            <p role="status" className="m-0 text-[14px] text-ink-muted">
+              Opening your ledger...
+            </p>
+            <div aria-hidden="true" className="flex flex-col gap-4 sm:gap-6">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div className="h-10 w-[min(18rem,70%)] rounded-xl bg-cobalt-soft sm:h-[46px]" />
+                <div className="flex gap-2">
+                  <div className="h-11 w-11 rounded-[10px] border border-rule bg-white" />
+                  <div className="h-11 w-11 rounded-[10px] border border-rule bg-white" />
+                  <div className="h-11 w-[9.75rem] rounded-[10px] border border-rule bg-white" />
+                </div>
               </div>
+              <div className="grid grid-cols-7 gap-1 sm:gap-2">
+                {Array.from({ length: 7 }, (_, index) => (
+                  <div key={index} className="h-16 rounded-xl border border-rule bg-white" />
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-x-12 gap-y-4 rounded-2xl bg-[#b9cdf1] px-6 py-5">
+                <div className="h-[52px] w-40 rounded-lg bg-white/40" />
+                <div className="h-[52px] min-w-[220px] flex-1 rounded-lg bg-white/40" />
+                <div className="h-11 w-28 rounded-[10px] bg-white/40" />
+              </div>
+              {[0, 1, 2].map((index) => (
+                <div key={index} className="flex flex-col gap-2">
+                  <div className="h-4 w-28 rounded-full bg-cobalt-soft" />
+                  {index === 1 ? (
+                    <div className="h-[152px] rounded-2xl border border-rule bg-white" />
+                  ) : (
+                    <div className="h-[50px] rounded-xl border border-dashed border-dashed-line" />
+                  )}
+                </div>
+              ))}
             </div>
-            <div className="hidden min-w-0 lg:block">
-              <div className="h-72 rounded-2xl bg-cobalt-soft" />
-            </div>
-          </div>
-        </main>
+          </main>
+        </div>
       </div>
     );
   }
 
-  const taskCountLabel =
-    visibleTasks.length === 0
-      ? "No tasks"
-      : `${visibleTasks.length} ${visibleTasks.length === 1 ? "task" : "tasks"}`;
-
   return (
-    <div className="min-h-screen">
-      <SiteHeader onOpenSettings={() => setSettingsOpen(true)} />
+    <div className="min-h-screen p-4 sm:p-6">
+      <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-4 sm:gap-6">
+        <SiteHeader onOpenSettings={() => setSettingsOpen(true)} />
 
-      <main
-        id="main-content"
-        className="mx-auto w-full max-w-[1120px] px-5 pt-6 pb-24 sm:px-8 sm:pt-8"
-      >
-        {storageError && (
-          <div
-            role="alert"
-            className="mb-8 rounded-lg border-l-[3px] border-danger bg-danger-soft/80 px-4 py-3 text-[13px] leading-relaxed text-ink"
-          >
-            {storageError}
-          </div>
-        )}
-
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:gap-10 xl:gap-14">
-          <section aria-labelledby="day-heading" className="min-w-0">
-            <DayHeading
-              selectedDate={selectedDate}
-              today={today}
-              onSelectDate={handleSelectDate}
-              onPrevious={handlePreviousDay}
-              onNext={handleNextDay}
-              onToday={handleToday}
-            />
-
-            <div className="sheet mt-6 sm:mt-7">
-              <div className="flex items-center justify-between gap-4 px-4 pt-4 pb-3 sm:px-6 sm:pt-5">
-                <p className="text-[13px] font-medium text-ink-muted">{taskCountLabel}</p>
-                {!composerOpen && visibleTasks.length > 0 && (
-                  <button
-                    type="button"
-                    className="btn btn-primary h-9 min-h-9 px-3.5"
-                    onClick={() => setComposerOpen(true)}
-                  >
-                    <PlusIcon className="h-4 w-4" />
-                    Add task
-                  </button>
-                )}
-              </div>
-
-              <div className="border-t border-dotted border-rule-strong">
-                {composerOpen && (
-                  <TaskComposer
-                    key={selectedDate}
-                    selectedDate={selectedDate}
-                    onAdd={handleAddTask}
-                    onCancel={() => setComposerOpen(false)}
-                  />
-                )}
-
-                <TaskList
-                  visibleTasks={visibleTasks}
-                  settings={settings}
-                  actions={actions}
-                  showEmptyState={!composerOpen}
-                  onStartAdd={() => setComposerOpen(true)}
-                  onTaskSaved={() => announce("Changes saved.")}
-                  onTaskDeleted={() => announce("Task deleted.")}
-                  onSubtasksAdded={() => announce("Subtasks added.")}
-                  onOpenSettings={() => setSettingsOpen(true)}
-                />
-              </div>
+        <main id="main-content" className="flex flex-col gap-4 sm:gap-6">
+          {storageError && (
+            <div
+              role="alert"
+              className="rounded-xl border border-[#e6b9b0] bg-danger-soft px-4 py-3 text-[14px] leading-relaxed text-danger-deep"
+            >
+              {storageError}
             </div>
-          </section>
+          )}
 
-          <div className="min-w-0">
-            <SideColumn selectedDate={selectedDate} today={today} summary={summary} />
-          </div>
-        </div>
-      </main>
+          <DayHeading
+            selectedDate={selectedDate}
+            today={today}
+            onSelectDate={handleSelectDate}
+            onPrevious={handlePreviousDay}
+            onNext={handleNextDay}
+            onToday={handleToday}
+          />
+
+          <DaySummaryBar summary={summary} onAddTask={handleOpenComposer} />
+
+          {composerOpen && (
+            <TaskComposer
+              key={selectedDate}
+              selectedDate={selectedDate}
+              onAdd={handleAddTask}
+              onCancel={() => setComposerOpen(false)}
+            />
+          )}
+
+          <TaskList
+            visibleTasks={visibleTasks}
+            settings={settings}
+            actions={actions}
+            showEmptyState={!composerOpen}
+            onStartAdd={handleOpenComposer}
+            onTaskSaved={() => announce("Changes saved.")}
+            onTaskDeleted={() => announce("Task deleted.")}
+            onSubtasksAdded={() => announce("Subtasks added.")}
+            onOpenSettings={() => setSettingsOpen(true)}
+          />
+        </main>
+      </div>
 
       {settingsOpen && (
         <SettingsModal
@@ -265,7 +253,7 @@ export function DayPlanner() {
         {notice && (
           <div
             key={notice.id}
-            className="rounded-xl bg-ink px-4 py-2.5 text-center text-[13px] font-medium text-paper shadow-[0_12px_32px_rgba(19,37,58,0.28)]"
+            className="rounded-xl bg-cobalt px-4 py-2.5 text-center text-[14px] font-semibold text-white shadow-[0_12px_32px_rgba(23,59,128,0.28)]"
           >
             {notice.message}
           </div>
